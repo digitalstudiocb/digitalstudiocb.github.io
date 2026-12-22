@@ -1,9 +1,31 @@
+{{- $logoFull := false -}}
+{{- with site.Params.logoFull -}}
+  {{- $logoFull = resources.Get . -}}
+{{- end -}}
 <footer class="site-footer">
   <div class="container site-footer__inner">
     <div class="site-footer__brand">
-      <a href="{{ "/" | relURL }}" class="site-brand">
-        <span class="site-brand__mark" aria-hidden="true"></span>
-        <span class="site-brand__text">{{ site.Params.brand | default site.Title }}</span>
+      <a href="{{ "/" | relURL }}" class="site-footer__brand-link" aria-label="{{ site.Title }} | Accueil">
+        {{- if $logoFull -}}
+          {{- $fullWebp := $logoFull.Resize "480x webp q95" -}}
+          {{- $fullPng := $logoFull.Resize "480x png" -}}
+          <picture>
+            <source type="image/webp" srcset="{{ $fullWebp.RelPermalink }}">
+            <img
+              src="{{ $fullPng.RelPermalink }}"
+              width="{{ $fullPng.Width }}"
+              height="{{ $fullPng.Height }}"
+              alt="{{ site.Title }}"
+              class="site-footer__logo"
+              loading="lazy"
+              decoding="async">
+          </picture>
+        {{- else -}}
+          <span class="site-brand">
+            <span class="site-brand__mark" aria-hidden="true"></span>
+            <span class="site-brand__wordmark">{{ site.Params.brand | default site.Title }}</span>
+          </span>
+        {{- end -}}
       </a>
       {{- with site.Params.tagline -}}
         <p class="site-footer__tagline">{{ . }}</p>

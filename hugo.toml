@@ -2,7 +2,7 @@
 baseURL = "https://digitalstudiocb.github.io/"
 defaultContentLanguage = "fr"
 locale = "fr-FR"
-title = "Digital Studio CB | Cinéma & Photographie"
+title = "Christian Bacon | Photographie & Cinéma"
 enableRobotsTXT = true
 
 [pagination]
@@ -55,13 +55,15 @@ enableRobotsTXT = true
     weight = 50
 
 [params]
-  brand = "Digital Studio CB"
-  tagline = "Réalisation & Photographie Studio Clair-Obscur"
-  description = "Courts métrages de fiction, essais visuels et photographie de studio clair-obscur par Digital Studio CB."
+  brand = "Christian Bacon"
+  logoMark = "images/logo-mark.png"
+  logoFull = "images/logo-full.png"
+  tagline = "Digital Studio CB · Photographie & Cinéma"
+  description = "Courts métrages de fiction, essais visuels et photographie de studio clair-obscur par Christian Bacon (Digital Studio CB)."
   location = "Québec / Canada"
   availability = "Disponible pour commandes studio, portraits éditoriaux et courts métrages"
   email = "bonjour@example.com"
-  copyrightName = "Digital Studio CB"
+  copyrightName = "Christian Bacon | Digital Studio CB"
 
   # Configuration de la bande démo (Accueil)
   # Valeurs acceptées pour reel.player.type : "mp4", "vimeo", "youtube", "external"

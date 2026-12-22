@@ -1,8 +1,28 @@
+{{- $logoMark := false -}}
+{{- with site.Params.logoMark -}}
+  {{- $logoMark = resources.Get . -}}
+{{- end -}}
 <header class="site-header" id="site-header">
   <div class="container site-header__inner">
     <a class="site-brand" href="{{ "/" | relURL }}" aria-label="{{ site.Title }} | Accueil">
-      <span class="site-brand__mark" aria-hidden="true"></span>
-      <span class="site-brand__text">{{ site.Params.brand | default site.Title }}</span>
+      {{- if $logoMark -}}
+        {{- $markWebp := $logoMark.Resize "x96 webp q95" -}}
+        {{- $markPng := $logoMark.Resize "x96 png" -}}
+        <picture class="site-brand__picture">
+          <source type="image/webp" srcset="{{ $markWebp.RelPermalink }}">
+          <img
+            src="{{ $markPng.RelPermalink }}"
+            width="{{ $markPng.Width }}"
+            height="{{ $markPng.Height }}"
+            alt="Monogramme CB"
+            class="site-brand__logo"
+            loading="eager"
+            decoding="async">
+        </picture>
+      {{- else -}}
+        <span class="site-brand__mark" aria-hidden="true"></span>
+      {{- end -}}
+      <span class="site-brand__wordmark">{{ site.Params.brand | default site.Title }}</span>
     </a>
 
     <nav class="site-nav" aria-label="Navigation principale">
