@@ -331,7 +331,7 @@
       const action = contactForm.getAttribute("action");
 
       if (!action) {
-        const to = contactForm.dataset.mailto || "bonjour@example.com";
+        const to = contactForm.dataset.mailto || "digitalstudiocb@gmail.com";
         const name = data.get("name") || "";
         const email = data.get("email") || "";
         const inquiryType = data.get("inquiry_type") || "Demande portfolio";

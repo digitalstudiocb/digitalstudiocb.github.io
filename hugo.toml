@@ -62,7 +62,7 @@ enableRobotsTXT = true
   description = "Courts métrages de fiction, essais visuels et photographie de studio clair-obscur par Christian Bacon (Digital Studio CB)."
   location = "Québec / Canada"
   availability = "Disponible pour commandes studio, portraits éditoriaux et courts métrages"
-  email = "bonjour@example.com"
+  email = "digitalstudiocb@gmail.com"
   copyrightName = "Christian Bacon | Digital Studio CB"
 
   # Configuration de la bande démo (Accueil)
