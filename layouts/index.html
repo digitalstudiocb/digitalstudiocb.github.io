@@ -114,7 +114,7 @@
           <a class="series-card__link" href="{{ $series.RelPermalink }}">
             <div class="series-card__media">
               {{- with $series.Params.cover -}}
-                {{- partial "image.html" (dict "page" $series "src" . "alt" (printf "%s — photographie de couverture" $series.Title) "class" "series-card__img" "sizes" "(max-width: 900px) 100vw, 33vw") -}}
+                {{- partial "image.html" (dict "page" $series "src" . "alt" (printf "%s - photographie de couverture" $series.Title) "class" "series-card__img" "sizes" "(max-width: 900px) 100vw, 33vw") -}}
               {{- end -}}
               {{- with $series.Params.photos -}}
                 <span class="series-card__count mono-meta">{{ len . }} planches</span>
@@ -146,7 +146,7 @@
     <div class="statement-band__copy">
       <p class="eyebrow">Démarche</p>
       <h2 class="statement-band__quote">
-        {{ .Content | plainify | default "Entre cinéma de fiction, documentaire atmosphérique et photographie argentique — attentif aux architectures silencieuses, à la lumière nocturne et aux visages saisis sans hâte." }}
+        {{ .Content | plainify | default "Entre cinéma narratif et photographie de studio clair-obscur, attentif aux architectures silencieuses, à la lumière sculptée et aux portraits saisis sans hâte." }}
       </h2>
     </div>
     <div class="statement-band__cta">

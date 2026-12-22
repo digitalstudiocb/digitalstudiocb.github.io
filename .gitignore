@@ -3,6 +3,11 @@
 /resources/_gen/
 .hugo_build.lock
 
+# Fichiers locaux / aides de développement
+/info
+/start
+/SKILL-readme.md
+
 # OS & editor files
 .DS_Store
 Thumbs.db

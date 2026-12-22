@@ -8,7 +8,7 @@ weight: 20
 year: 2025
 runtime: "07:45"
 genre: "Essai visuel"
-format: "RED Komodo 6K · Optiques Leica R"
+format: "Sony a6700 (ILCE-6700) · 4K 10-bit S-Log3"
 aspect_ratio: "16:9"
 role: "Réalisation & Image"
 logline: "Portrait atmosphérique de digues brutalistes côtières et des ingénieurs maritimes qui les réparent face aux marées de l'Atlantique Nord."
@@ -30,11 +30,11 @@ laurels:
 
 credits:
   - role: "Réalisation & Image"
-    name: "DSCB"
+    name: "Digital Studio CB"
   - role: "Prise de son"
     name: "Claire Moreau"
   - role: "Montage & Étalonnage"
-    name: "DSCB"
+    name: "Digital Studio CB"
   - role: "Mixage sonore"
     name: "Studio Onde"
 
@@ -47,6 +47,6 @@ stills:
     caption: "Galerie technique sous la promenade du port."
 ---
 
-*Sel et béton* est né d'une commande photographique en moyen format le long de la côte est avant de devenir un essai sonore et visuel de sept minutes.
+*Sel et béton* est né d'une série photographique en noir et blanc le long de la côte est avant de devenir un essai sonore et visuel de sept minutes.
 
 Chaque plan est posé sur trépied lourd, laissant les embruns, la résonance du vent et les cornes de brume lointaines dicter le rythme du film. Cette fiche illustre le **lecteur HTML5 MP4 direct (local ou CDN externe)** combiné à un extrait vidéo au survol dans la grille.

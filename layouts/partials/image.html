@@ -1,10 +1,10 @@
-{{- /* Responsive image partial supporting Page Bundles, Assets, Static, and External URLs */ -}}
+{{- /* Partiel d'image adaptative (WebP + JPEG q90) compatible Page Bundles, Assets, Static et URL externes */ -}}
 {{- $page := .page -}}
 {{- $src := .src -}}
 {{- $alt := .alt | default "" -}}
 {{- $class := .class | default "" -}}
 {{- $sizes := .sizes | default "(max-width: 768px) 100vw, 50vw" -}}
-{{- $widths := .widths | default (slice 640 1024 1440 1920) -}}
+{{- $widths := .widths | default (slice 640 1024 1440 1920 2560) -}}
 {{- $loading := .loading | default "lazy" -}}
 {{- $fetchpriority := .fetchpriority | default "" -}}
 
@@ -22,16 +22,16 @@
   {{- $fallback := $res -}}
   {{- range $w := $widths -}}
     {{- if le $w $res.Width -}}
-      {{- $webp := $res.Resize (printf "%dx webp q85" $w) -}}
-      {{- $jpg := $res.Resize (printf "%dx jpg q85" $w) -}}
+      {{- $webp := $res.Resize (printf "%dx webp q90" $w) -}}
+      {{- $jpg := $res.Resize (printf "%dx jpg q90" $w) -}}
       {{- $webpSrcset = $webpSrcset | append (printf "%s %dw" $webp.RelPermalink $w) -}}
       {{- $origSrcset = $origSrcset | append (printf "%s %dw" $jpg.RelPermalink $w) -}}
       {{- $fallback = $jpg -}}
     {{- end -}}
   {{- end -}}
   {{- if eq (len $webpSrcset) 0 -}}
-    {{- $webp := $res.Resize (printf "%dx webp q85" $res.Width) -}}
-    {{- $jpg := $res.Resize (printf "%dx jpg q85" $res.Width) -}}
+    {{- $webp := $res.Resize (printf "%dx webp q90" $res.Width) -}}
+    {{- $jpg := $res.Resize (printf "%dx jpg q90" $res.Width) -}}
     {{- $webpSrcset = slice (printf "%s %dw" $webp.RelPermalink $res.Width) -}}
     {{- $origSrcset = slice (printf "%s %dw" $jpg.RelPermalink $res.Width) -}}
     {{- $fallback = $jpg -}}

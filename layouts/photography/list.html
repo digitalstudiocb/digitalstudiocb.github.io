@@ -48,7 +48,7 @@
           <a class="series-card__link" href="{{ $series.RelPermalink }}">
             <div class="series-card__media">
               {{- with $series.Params.cover -}}
-                {{- partial "image.html" (dict "page" $series "src" . "alt" (printf "%s — photographie de couverture" $series.Title) "class" "series-card__img" "sizes" "(max-width: 900px) 100vw, 50vw") -}}
+                {{- partial "image.html" (dict "page" $series "src" . "alt" (printf "%s - photographie de couverture" $series.Title) "class" "series-card__img" "sizes" "(max-width: 900px) 100vw, 50vw") -}}
               {{- end -}}
               {{- with $series.Params.photos -}}
                 <span class="series-card__count mono-meta">{{ len . }} planches</span>

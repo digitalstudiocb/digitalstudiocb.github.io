@@ -1,5 +1,5 @@
 ---
-title: "DSCB — Cinéma & Photographie"
+title: "Digital Studio CB | Cinéma & Photographie"
 ---
 
-Entre courts métrages de fiction, essais visuels architecturaux et photographie argentique 35mm — attentif à la lumière nocturne, à la retenue des visages et à la géométrie silencieuse des lieux de transit.
+Entre courts métrages narratifs et photographie de studio clair-obscur : hautes lumières maîtrisées, noirs profonds non bouchés et attention portée aux visages, aux textures et à la lumière sculptée.

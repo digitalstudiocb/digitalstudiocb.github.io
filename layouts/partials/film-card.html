@@ -16,7 +16,7 @@
   <a class="film-card__link" href="{{ $page.RelPermalink }}" aria-label="{{ $page.Title }} ({{ $page.Params.year }})">
     <div class="film-card__media{{ if $previewURL }} has-preview{{ end }}">
       {{- with $page.Params.poster -}}
-        {{- partial "image.html" (dict "page" $page "src" . "alt" (printf "%s — image du film" $page.Title) "class" "film-card__poster" "sizes" "(max-width: 900px) 100vw, 50vw") -}}
+        {{- partial "image.html" (dict "page" $page "src" . "alt" (printf "%s - image du film" $page.Title) "class" "film-card__poster" "sizes" "(max-width: 900px) 100vw, 50vw") -}}
       {{- end -}}
 
       {{- if $previewURL -}}

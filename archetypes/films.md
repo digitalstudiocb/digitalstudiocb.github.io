@@ -8,7 +8,7 @@ weight: 50
 year: {{ now.Format "2006" }}
 runtime: "08:30"
 genre: "Fiction"
-format: "ARRI Alexa Mini / Anamorphique"
+format: "Sony a6700 (ILCE-6700) · 4K 10-bit S-Log3"
 aspect_ratio: "2.39:1"
 role: "Scénario & Réalisation"
 logline: "Un court synopsis en une phrase de votre court métrage."
@@ -35,7 +35,7 @@ laurels:
 
 credits:
   - role: "Réalisation"
-    name: "Votre nom"
+    name: "Digital Studio CB"
   - role: "Direction photo"
     name: "Nom"
   - role: "Montage"

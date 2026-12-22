@@ -351,7 +351,7 @@
         });
         if (res.ok) {
           contactForm.reset();
-          showStatus("Merci — votre message a bien été envoyé. Une réponse vous sera transmise rapidement.", "success");
+          showStatus("Merci, votre message a bien été envoyé. Une réponse vous sera transmise rapidement.", "success");
         } else {
           showStatus("Impossible d'envoyer le message pour le moment. Merci d'écrire directement par courriel.", "error");
         }

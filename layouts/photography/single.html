@@ -17,6 +17,8 @@
         {{- with .Params.location }}<span>{{ . }}</span>{{ end -}}
         {{- with .Params.year }}<span aria-hidden="true">·</span><span>{{ . }}</span>{{ end -}}
         {{- with .Params.camera }}<span aria-hidden="true">·</span><span>{{ . }}</span>{{ end -}}
+        {{- with .Params.lighting }}<span aria-hidden="true">·</span><span>{{ . }}</span>{{ end -}}
+        {{- with .Params.profile }}<span aria-hidden="true">·</span><span>{{ . }}</span>{{ end -}}
         {{- with .Params.photos }}<span aria-hidden="true">·</span><span>{{ len . }} planches</span>{{ end -}}
       </div>
 
@@ -34,13 +36,21 @@
     <div class="container container--wide">
       <div class="gallery-grid" data-lightbox-group="gallery-{{ .File.ContentBaseName }}">
         {{- range $idx, $photo := .Params.photos -}}
-          {{- $fullURL := partial "image-url.html" (dict "page" $page "src" $photo.src "maxWidth" 2400) -}}
+          {{- $fullURL := partial "image-url.html" (dict "page" $page "src" $photo.src "maxWidth" 3840) -}}
           {{- $title := $photo.title | default (printf "Planche %02d" (add $idx 1)) -}}
           {{- $caption := $photo.caption | default "" -}}
           {{- $exifParts := slice -}}
           {{- with $photo.camera }}{{ $exifParts = $exifParts | append . }}{{ end -}}
+          {{- with $photo.lens }}{{ $exifParts = $exifParts | append . }}{{ end -}}
+          {{- with $photo.settings }}{{ $exifParts = $exifParts | append . }}{{ end -}}
+          {{- with $photo.lighting }}{{ $exifParts = $exifParts | append . }}{{ end -}}
+          {{- with $photo.profile }}{{ $exifParts = $exifParts | append . }}{{ end -}}
           {{- with $photo.stock }}{{ $exifParts = $exifParts | append . }}{{ end -}}
           {{- $exif := delimit $exifParts " · " -}}
+          {{- $tileMetaParts := slice -}}
+          {{- with ($photo.settings | default $photo.camera) }}{{ $tileMetaParts = $tileMetaParts | append . }}{{ end -}}
+          {{- with ($photo.lighting | default $photo.profile | default $photo.stock) }}{{ $tileMetaParts = $tileMetaParts | append . }}{{ end -}}
+          {{- $tileMeta := delimit $tileMetaParts " · " -}}
           {{- $aspectClass := "" -}}
           {{- if eq $photo.aspect "wide" -}}
             {{- $aspectClass = " gallery-tile--wide" -}}
@@ -66,7 +76,7 @@
             </button>
             <figcaption class="gallery-tile__meta">
               <span class="gallery-tile__title">{{ $title }}</span>
-              {{- with $exif }}<span class="gallery-tile__exif mono-meta">{{ . }}</span>{{ end -}}
+              {{- with $tileMeta }}<span class="gallery-tile__exif mono-meta">{{ . }}</span>{{ end -}}
             </figcaption>
           </figure>
         {{- end -}}

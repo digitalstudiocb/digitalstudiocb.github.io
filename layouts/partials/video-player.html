@@ -94,7 +94,7 @@
   {{- else -}}
     {{- $extURL := $player.url | default "#" -}}
     {{- $extLabel := $player.label | default "Voir sur un lecteur externe" -}}
-    <a class="cinema-player__external" href="{{ $extURL }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $extLabel }} — {{ $title }}">
+    <a class="cinema-player__external" href="{{ $extURL }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $extLabel }} | {{ $title }}">
       {{- if $posterPath -}}
         {{- partial "image.html" (dict "page" $page "src" $posterPath "alt" $title "class" "cinema-player__poster" "sizes" "100vw" "loading" "eager" "fetchpriority" "high") -}}
       {{- end -}}

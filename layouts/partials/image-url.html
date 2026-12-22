@@ -1,7 +1,7 @@
-{{- /* Returns an optimized URL for an image (page bundle resource, asset, static, or external) */ -}}
+{{- /* Retourne une URL d'image optimisée (WebP q90 jusqu'à 4K 3840px) pour lightbox ou poster */ -}}
 {{- $page := .page -}}
 {{- $src := .src -}}
-{{- $maxWidth := .maxWidth | default 2000 -}}
+{{- $maxWidth := .maxWidth | default 3840 -}}
 {{- $res := false -}}
 {{- if and $page $src -}}
   {{- $res = $page.Resources.GetMatch $src -}}
@@ -11,10 +11,10 @@
 {{- end -}}
 {{- if $res -}}
   {{- if gt $res.Width $maxWidth -}}
-    {{- $out := $res.Resize (printf "%dx webp q88" $maxWidth) -}}
+    {{- $out := $res.Resize (printf "%dx webp q90" $maxWidth) -}}
     {{- $out.RelPermalink -}}
   {{- else -}}
-    {{- $out := $res.Resize (printf "%dx webp q88" $res.Width) -}}
+    {{- $out := $res.Resize (printf "%dx webp q90" $res.Width) -}}
     {{- $out.RelPermalink -}}
   {{- end -}}
 {{- else if $src -}}

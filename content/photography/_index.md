@@ -1,4 +1,4 @@
 ---
 title: "Photographie"
-subtitle: "Séries photographiques classées par thème — argentique 35mm, moyen format et numérique. Cliquez sur une série pour parcourir les planches en plein écran."
+subtitle: "Séries de studio clair-obscur, portraits éditoriaux et études d'architecture. Développées sous RawTherapee (profils Digital Studio CB) et présentées en haute définition plein écran."
 ---

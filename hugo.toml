@@ -1,11 +1,8 @@
-# Remplacez baseURL par l'URL de votre site GitHub Pages ou votre nom de domaine avant de déployer.
-# Exemples :
-#   https://utilisateur.github.io/dscb-portfolio/
-#   https://votrenom.com/
+# URL de production GitHub Pages (Digital Studio CB)
 baseURL = "https://digitalstudiocb.github.io/"
 defaultContentLanguage = "fr"
 locale = "fr-FR"
-title = "DSCB — Cinéma & Photographie"
+title = "Digital Studio CB | Cinéma & Photographie"
 enableRobotsTXT = true
 
 [pagination]
@@ -15,9 +12,9 @@ enableRobotsTXT = true
   resampleFilter = "Lanczos"
   anchor = "Smart"
   [imaging.jpeg]
-    quality = 86
+    quality = 90
   [imaging.webp]
-    quality = 86
+    quality = 90
 
 [markup]
   [markup.goldmark]
@@ -58,20 +55,20 @@ enableRobotsTXT = true
     weight = 50
 
 [params]
-  brand = "DSCB"
-  tagline = "Réalisateur & Photographe"
-  description = "Sélection de courts métrages de fiction, d'essais visuels et de photographies argentiques 35mm et moyen format."
-  location = "Montréal / Paris"
-  availability = "Disponible pour commandes de fiction, publicité et projets éditoriaux"
+  brand = "Digital Studio CB"
+  tagline = "Réalisation & Photographie Studio Clair-Obscur"
+  description = "Courts métrages de fiction, essais visuels et photographie de studio clair-obscur par Digital Studio CB."
+  location = "Québec / Canada"
+  availability = "Disponible pour commandes studio, portraits éditoriaux et courts métrages"
   email = "bonjour@example.com"
-  copyrightName = "Studio DSCB"
+  copyrightName = "Digital Studio CB"
 
   # Configuration de la bande démo (Accueil)
   # Valeurs acceptées pour reel.player.type : "mp4", "vimeo", "youtube", "external"
   [params.reel]
-    eyebrow = "Bande démo — 2026"
+    eyebrow = "Bande démo 2026"
     headline = "Des récits façonnés d'ombre, de grain et de tension silencieuse."
-    subheadline = "Courts métrages de fiction et photographie documentaire explorant l'architecture, la mémoire et la présence humaine."
+    subheadline = "Courts métrages narratifs et photographie de studio clair-obscur : hautes lumières maîtrisées, noirs profonds et présence humaine."
     ctaLabel = "Voir la bande démo"
     runtime = "01:48"
     poster = "images/reel-poster.jpg"
@@ -99,7 +96,7 @@ enableRobotsTXT = true
   [params.contact]
     formAction = ""
     responseTime = "Réponse habituelle sous 48 heures."
-    representation = "Indépendant — Demandes directes et liens de visionnage festivals bienvenus."
+    representation = "Indépendant. Demandes studio, éditoriales et liens de visionnage festivals bienvenus."
 
   [params.social]
     vimeo = "https://vimeo.com/"

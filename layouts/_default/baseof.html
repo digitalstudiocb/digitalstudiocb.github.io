@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} — {{ site.Params.brand | default site.Title }}{{ end }}</title>
+  <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} | {{ site.Params.brand | default site.Title }}{{ end }}</title>
   {{- $desc := .Params.logline | default .RawSummary | default .Description | default site.Params.description -}}
   <meta name="description" content="{{ $desc }}">
   <meta name="theme-color" content="#09090b">

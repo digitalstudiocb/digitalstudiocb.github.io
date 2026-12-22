@@ -116,15 +116,15 @@
 
       <div class="stills-grid" data-lightbox-group="film-stills">
         {{- range $idx, $still := . -}}
-          {{- $fullURL := partial "image-url.html" (dict "page" $page "src" $still.src "maxWidth" 2200) -}}
-          {{- $caption := $still.caption | default (printf "%s — Plan %02d" $page.Title (add $idx 1)) -}}
+          {{- $fullURL := partial "image-url.html" (dict "page" $page "src" $still.src "maxWidth" 3840) -}}
+          {{- $caption := $still.caption | default (printf "%s : Plan %02d" $page.Title (add $idx 1)) -}}
           <figure class="still-item">
             <button
               type="button"
               class="still-item__trigger"
               data-lightbox-trigger
               data-full="{{ $fullURL }}"
-              data-title="{{ $page.Title }} — Plan {{ printf "%02d" (add $idx 1) }}"
+              data-title="{{ $page.Title }} : Plan {{ printf "%02d" (add $idx 1) }}"
               data-caption="{{ $caption }}"
               data-exif="{{ $page.Params.format | default "" }}{{ with $page.Params.aspect_ratio }} · {{ . }}{{ end }}"
               aria-label="Ouvrir le photogramme {{ add $idx 1 }} en plein écran">

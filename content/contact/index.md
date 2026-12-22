@@ -2,9 +2,9 @@
 title: "Contact"
 url: "/contact/"
 type: "contact"
-subtitle: "Pour une commande de réalisation, un projet photographique éditorial, une demande de lien de visionnage ou un tirage d'art."
+subtitle: "Pour une séance studio clair-obscur, un projet de court métrage, une commande éditoriale ou un tirage d'art TIFF 16 bits."
 ---
 
-Toujours ravi d'échanger autour de nouveaux scénarios de fiction, de collaborations documentaires, de films musicaux ou de commandes photographiques.
+Disponible pour échanger autour de vos séances photo en studio (portrait éditorial, mode, corporate, produit, clair-obscur), de projets de courts métrages ou de collaborations visuelles.
 
-Si vous êtes programmateur de festival ou commissaire d'exposition et souhaitez obtenir un lien de visionnage protégé par mot de passe, merci de préciser le titre du film ainsi que le nom du festival ou de la revue dans votre message.
+Si vous êtes programmateur de festival ou commissaire d'exposition et souhaitez un lien de visionnage privé, merci de préciser le titre du film et le nom de l'événement dans votre message.
