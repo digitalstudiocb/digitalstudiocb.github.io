@@ -14,8 +14,6 @@ facts:
     value: "Court métrage & Photographie de studio"
   - label: "Signature"
     value: "Clair-obscur cinématographique"
-  - label: "Workflow RAW"
-    value: "RawTherapee Linux (.dcp / .pp3) · Web 16:9 & Print TIFF 16 bits"
 
 awards:
   - year: "2026"
