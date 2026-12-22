@@ -28,5 +28,3 @@ credits:
 ---
 
 Réalisé dans le cadre du défi **Kino Québec** (*KinöQc*), ce court métrage propose une recréation contemporaine d'une scène culte du cinéma.
-
-Vous pouvez également visionner le film directement sur [Vimeo](https://vimeo.com/944632532) ou le lancer ci-dessus dans le lecteur intégré.

@@ -27,5 +27,3 @@ credits:
 ---
 
 Court essai visuel tourné en studio autour du portrait en mouvement : travail sur la lumière directionnelle, les contrastes doux et l'expression naturelle devant la caméra.
-
-Vous pouvez lancer la lecture ci-dessus ou visionner la vidéo sur [YouTube](https://youtu.be/Ac3TsAG_wZI).
