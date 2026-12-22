@@ -32,6 +32,36 @@
       {{- end -}}
     </div>
 
+    {{- $videoLink := .Params.video_url | default "" -}}
+    {{- $videoLabel := "Voir la vidéo" -}}
+    {{- if not $videoLink -}}
+      {{- with .Params.player -}}
+        {{- $pType := lower (.type | default "") -}}
+        {{- if and (eq $pType "vimeo") .id -}}
+          {{- if .hash -}}
+            {{- $videoLink = printf "https://vimeo.com/%s/%s" .id .hash -}}
+          {{- else -}}
+            {{- $videoLink = printf "https://vimeo.com/%s" .id -}}
+          {{- end -}}
+          {{- $videoLabel = "Voir sur Vimeo" -}}
+        {{- else if and (eq $pType "youtube") .id -}}
+          {{- $videoLink = printf "https://youtu.be/%s" .id -}}
+          {{- $videoLabel = "Voir sur YouTube" -}}
+        {{- else if and (eq $pType "external") .url -}}
+          {{- $videoLink = .url -}}
+          {{- $videoLabel = .label | default "Lecteur externe" -}}
+        {{- else if and (eq $pType "mp4") .src -}}
+          {{- $res := $page.Resources.GetMatch .src -}}
+          {{- if $res -}}
+            {{- $videoLink = $res.RelPermalink -}}
+          {{- else -}}
+            {{- $videoLink = partial "resolve-url.html" .src -}}
+          {{- end -}}
+          {{- $videoLabel = "Fichier MP4" -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+
     <dl class="specs-strip">
       {{- with .Params.role -}}
         <div class="specs-strip__item">
@@ -55,6 +85,16 @@
         <div class="specs-strip__item">
           <dt class="mono-meta">Durée</dt>
           <dd>{{ . }}</dd>
+        </div>
+      {{- end -}}
+      {{- if $videoLink -}}
+        <div class="specs-strip__item">
+          <dt class="mono-meta">Vidéo</dt>
+          <dd>
+            <a class="specs-strip__link" href="{{ $videoLink }}" target="_blank" rel="noopener noreferrer">
+              {{ $videoLabel }} <span aria-hidden="true">&#8599;</span>
+            </a>
+          </dd>
         </div>
       {{- end -}}
     </dl>
