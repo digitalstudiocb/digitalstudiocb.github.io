@@ -33,6 +33,9 @@
 
       <div class="film-card__overlay">
         <div class="film-card__badges">
+          {{- with $page.Params.episodes -}}
+            <span class="badge badge--accent">{{ len . }} épisodes</span>
+          {{- end -}}
           {{- if $previewURL -}}
             <span class="badge badge--subtle">Extrait</span>
           {{- end -}}

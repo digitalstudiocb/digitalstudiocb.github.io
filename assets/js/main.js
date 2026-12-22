@@ -94,6 +94,63 @@
   });
 
   /* ------------------------------------------------------------------------
+     3b. Sélecteur d'épisodes (Séries multi-épisodes)
+     ------------------------------------------------------------------------ */
+  const episodeTriggers = Array.from(document.querySelectorAll("[data-episode-trigger]"));
+  const theaterStage = document.getElementById("film-theater-stage");
+  if (episodeTriggers.length && theaterStage) {
+    const videoLinkEl = document.getElementById("film-video-link");
+    const videoLabelEl = document.getElementById("film-video-label");
+
+    episodeTriggers.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const type = btn.dataset.epType;
+        const embed = btn.dataset.epEmbed;
+        const watch = btn.dataset.epWatch;
+        const label = btn.dataset.epLabel;
+        const title = btn.dataset.epTitle || "Épisode";
+        const player = theaterStage.querySelector(".cinema-player");
+        if (!player || !embed) return;
+
+        player.innerHTML = "";
+        if (type === "mp4") {
+          const video = document.createElement("video");
+          video.className = "cinema-player__video";
+          video.controls = true;
+          video.autoplay = true;
+          video.playsInline = true;
+          const source = document.createElement("source");
+          source.src = embed;
+          source.type = "video/mp4";
+          video.appendChild(source);
+          player.appendChild(video);
+        } else {
+          const iframe = document.createElement("iframe");
+          iframe.src = embed;
+          iframe.title = title;
+          iframe.allow = "autoplay; fullscreen; picture-in-picture";
+          iframe.allowFullscreen = true;
+          player.appendChild(iframe);
+        }
+
+        episodeTriggers.forEach((other) => {
+          const active = other === btn;
+          other.setAttribute("aria-pressed", String(active));
+          const card = other.closest(".episode-card");
+          if (card) card.classList.toggle("is-active", active);
+        });
+
+        if (videoLinkEl && watch) {
+          videoLinkEl.href = watch;
+          if (videoLabelEl && label) videoLabelEl.textContent = label;
+        }
+
+        theaterStage.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "center" });
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
      4. Modale de la bande démo
      ------------------------------------------------------------------------ */
   const reelModal = document.getElementById("reel-modal");

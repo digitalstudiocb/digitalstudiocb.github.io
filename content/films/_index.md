@@ -1,4 +1,4 @@
 ---
-title: "Courts métrages"
-subtitle: "Fictions courtes, essais visuels et films de commande. Survolez les vignettes munies d'un extrait pour lancer un aperçu en mouvement."
+title: "Films & Séries"
+subtitle: "Courts métrages de fiction, essais visuels et séries originales. Filtrez par genre ou survolez les vignettes munies d'un extrait."
 ---

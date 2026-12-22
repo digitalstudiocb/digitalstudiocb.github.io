@@ -9,13 +9,15 @@
         {{- with .Params.year }}<span>{{ . }}</span>{{ end -}}
       </nav>
 
-      {{- partial "video-player.html" (dict
-        "page" .
-        "player" .Params.player
-        "poster" .Params.poster
-        "title" .Title
-        "aspect" .Params.aspect_ratio
-      ) -}}
+      <div id="film-theater-stage">
+        {{- partial "video-player.html" (dict
+          "page" .
+          "player" .Params.player
+          "poster" .Params.poster
+          "title" .Title
+          "aspect" .Params.aspect_ratio
+        ) -}}
+      </div>
     </div>
   </div>
 
@@ -91,8 +93,8 @@
         <div class="specs-strip__item">
           <dt class="mono-meta">Vidéo</dt>
           <dd>
-            <a class="specs-strip__link" href="{{ $videoLink }}" target="_blank" rel="noopener noreferrer">
-              {{ $videoLabel }} <span aria-hidden="true">&#8599;</span>
+            <a class="specs-strip__link" id="film-video-link" href="{{ $videoLink }}" target="_blank" rel="noopener noreferrer">
+              <span id="film-video-label">{{ $videoLabel }}</span> <span aria-hidden="true">&#8599;</span>
             </a>
           </dd>
         </div>
@@ -120,6 +122,81 @@
       {{- end -}}
     </ul>
   </div>
+  {{- end -}}
+
+  {{- with .Params.episodes -}}
+  <section class="section section--tight-top film-episodes" aria-label="Liste des épisodes">
+    <div class="container">
+      <div class="section-head film-episodes__head">
+        <div>
+          <p class="eyebrow">Série</p>
+          <h2 class="section-title">Épisodes ({{ len . }})</h2>
+        </div>
+        <span class="mono-meta">Sélectionnez un épisode disponible pour le lancer</span>
+      </div>
+
+      <ol class="episodes-grid" data-episodes-list>
+        {{- range $idx, $ep := . -}}
+          {{- $epNum := $ep.number | default (add $idx 1) -}}
+          {{- $epType := lower ($ep.type | default "youtube") -}}
+          {{- $epEmbed := "" -}}
+          {{- $epWatch := "" -}}
+          {{- $epLinkLabel := "Voir la vidéo" -}}
+          {{- if and (eq $epType "youtube") $ep.id -}}
+            {{- $epEmbed = printf "https://www.youtube-nocookie.com/embed/%s?autoplay=1&rel=0&modestbranding=1" $ep.id -}}
+            {{- $epWatch = printf "https://youtu.be/%s" $ep.id -}}
+            {{- $epLinkLabel = "Voir sur YouTube" -}}
+          {{- else if and (eq $epType "vimeo") $ep.id -}}
+            {{- $h := "" -}}
+            {{- with $ep.hash }}{{ $h = printf "h=%s&" . }}{{ end -}}
+            {{- $epEmbed = printf "https://player.vimeo.com/video/%s?%sautoplay=1&dnt=1&title=0&byline=0&portrait=0&color=d4a35a" $ep.id $h -}}
+            {{- $epWatch = cond (ne ($ep.hash | default "") "") (printf "https://vimeo.com/%s/%s" $ep.id $ep.hash) (printf "https://vimeo.com/%s" $ep.id) -}}
+            {{- $epLinkLabel = "Voir sur Vimeo" -}}
+          {{- else if and (eq $epType "mp4") $ep.src -}}
+            {{- $epEmbed = partial "resolve-url.html" $ep.src -}}
+            {{- $epWatch = $epEmbed -}}
+            {{- $epLinkLabel = "Fichier MP4" -}}
+          {{- end -}}
+          {{- $available := ne $epEmbed "" -}}
+
+          <li class="episode-card{{ if eq $idx 0 }} is-active{{ end }}{{ if not $available }} is-upcoming{{ end }}">
+            {{- if $available -}}
+              <button
+                type="button"
+                class="episode-card__btn"
+                data-episode-trigger
+                data-ep-type="{{ $epType }}"
+                data-ep-embed="{{ $epEmbed }}"
+                data-ep-watch="{{ $epWatch }}"
+                data-ep-label="{{ $epLinkLabel }}"
+                data-ep-title="{{ $page.Title }} : {{ $ep.title }}"
+                aria-pressed="{{ cond (eq $idx 0) "true" "false" }}">
+                <div class="episode-card__top">
+                  <span class="episode-card__num mono-meta">EP. {{ printf "%02d" $epNum }}</span>
+                  {{- with $ep.runtime }}<span class="episode-card__runtime mono-meta">{{ . }}</span>{{ end -}}
+                </div>
+                <strong class="episode-card__title">{{ $ep.title }}</strong>
+                {{- with $ep.summary }}<p class="episode-card__summary">{{ . }}</p>{{ end -}}
+                <span class="episode-card__action mono-meta">Lancer l'épisode &#9654;</span>
+              </button>
+              <a class="episode-card__ext mono-meta" href="{{ $epWatch }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $epLinkLabel }} : {{ $ep.title }}">
+                {{ $epLinkLabel }} &#8599;
+              </a>
+            {{- else -}}
+              <div class="episode-card__upcoming">
+                <div class="episode-card__top">
+                  <span class="episode-card__num mono-meta">EP. {{ printf "%02d" $epNum }}</span>
+                  <span class="episode-card__badge mono-meta">À venir</span>
+                </div>
+                <strong class="episode-card__title">{{ $ep.title }}</strong>
+                {{- with $ep.summary }}<p class="episode-card__summary">{{ . }}</p>{{ end -}}
+              </div>
+            {{- end -}}
+          </li>
+        {{- end -}}
+      </ol>
+    </div>
+  </section>
   {{- end -}}
 
   <div class="container film-detail__grid">

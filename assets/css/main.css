@@ -734,6 +734,13 @@ button {
   backdrop-filter: blur(6px);
 }
 
+.badge--accent {
+  background: rgba(212, 163, 90, 0.18);
+  border: 1px solid rgba(212, 163, 90, 0.55);
+  color: var(--accent);
+  backdrop-filter: blur(6px);
+}
+
 .film-card__runtime {
   padding: 4px 8px;
   border-radius: 2px;
@@ -1043,6 +1050,128 @@ button {
   gap: clamp(32px, 5vw, 72px);
   padding-block: clamp(44px, 6vw, 72px);
   border-bottom: 1px solid var(--border);
+}
+
+/* ==========================================================================
+   Séries : Grille d'épisodes
+   ========================================================================== */
+.film-episodes {
+  padding-top: clamp(36px, 5vw, 56px);
+  padding-bottom: clamp(36px, 5vw, 56px);
+  border-bottom: 1px solid var(--border);
+}
+
+.film-episodes__head {
+  margin-bottom: 24px;
+}
+
+.episodes-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.episode-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  transition: border-color 0.25s var(--ease), background-color 0.25s var(--ease);
+}
+
+.episode-card:not(.is-upcoming):hover {
+  border-color: var(--border-strong);
+}
+
+.episode-card.is-active {
+  border-color: var(--accent);
+  background: linear-gradient(180deg, rgba(212, 163, 90, 0.08) 0%, var(--bg-elevated) 100%);
+}
+
+.episode-card.is-upcoming {
+  opacity: 0.56;
+  border-style: dashed;
+}
+
+.episode-card__btn,
+.episode-card__upcoming {
+  width: 100%;
+  padding: 18px 20px;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.episode-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.episode-card__num {
+  color: var(--accent);
+}
+
+.episode-card__badge {
+  padding: 2px 7px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  font-size: 0.64rem;
+}
+
+.episode-card__title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: var(--text);
+}
+
+.episode-card__summary {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+}
+
+.episode-card__action {
+  margin-top: 4px;
+  color: var(--accent);
+  font-size: 0.68rem;
+}
+
+.episode-card__ext {
+  display: block;
+  padding: 10px 20px;
+  border-top: 1px solid var(--border);
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  transition: color 0.2s var(--ease);
+}
+
+.episode-card__ext:hover {
+  color: var(--accent);
+}
+
+@media (max-width: 960px) {
+  .episodes-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .episodes-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .credits-list {
