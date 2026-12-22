@@ -1,0 +1,24 @@
+{{- /*
+  Shortcode: {{< video type="vimeo" id="76979871" poster="poster.jpg" title="Teaser" >}}
+             {{< video type="mp4" src="clip.mp4" poster="still.jpg" >}}
+             {{< video type="youtube" id="..." >}}
+             {{< video type="external" url="https://..." label="Watch on Vimeo" poster="still.jpg" >}}
+*/ -}}
+{{- $player := dict
+  "type" (.Get "type" | default "mp4")
+  "id" (.Get "id")
+  "hash" (.Get "hash")
+  "src" (.Get "src")
+  "captions" (.Get "captions")
+  "url" (.Get "url")
+  "label" (.Get "label")
+-}}
+<div class="shortcode-video">
+  {{- partial "video-player.html" (dict
+    "page" .Page
+    "player" $player
+    "poster" (.Get "poster")
+    "title" (.Get "title" | default .Page.Title)
+    "aspect" (.Get "aspect" | default "16:9")
+  ) -}}
+</div>

@@ -1,0 +1,12 @@
+{{ define "main" }}
+<article class="section">
+  <div class="container container--narrow">
+    <header class="page-hero page-hero--compact">
+      <h1 class="page-hero__title">{{ .Title }}</h1>
+    </header>
+    <div class="prose prose--large">
+      {{ .Content }}
+    </div>
+  </div>
+</article>
+{{ end }}

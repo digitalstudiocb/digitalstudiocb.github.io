@@ -1,0 +1,61 @@
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <div class="site-footer__brand">
+      <a href="{{ "/" | relURL }}" class="site-brand">
+        <span class="site-brand__mark" aria-hidden="true"></span>
+        <span class="site-brand__text">{{ site.Params.brand | default site.Title }}</span>
+      </a>
+      {{- with site.Params.tagline -}}
+        <p class="site-footer__tagline">{{ . }}</p>
+      {{- end -}}
+      {{- with site.Params.availability -}}
+        <p class="site-footer__status">
+          <span class="status-dot" aria-hidden="true"></span>
+          {{ . }}
+        </p>
+      {{- end -}}
+    </div>
+
+    <div class="site-footer__columns">
+      <div class="site-footer__col">
+        <h3 class="site-footer__heading">Navigation</h3>
+        <ul>
+          {{- range site.Menus.main -}}
+            <li><a href="{{ .URL | relURL }}">{{ .Name }}</a></li>
+          {{- end -}}
+        </ul>
+      </div>
+
+      <div class="site-footer__col">
+        <h3 class="site-footer__heading">Réseaux</h3>
+        <ul>
+          {{- with site.Params.email -}}
+            <li><a href="mailto:{{ . }}">{{ . }}</a></li>
+          {{- end -}}
+          {{- with site.Params.social.vimeo -}}
+            <li><a href="{{ . }}" target="_blank" rel="noopener noreferrer">Vimeo</a></li>
+          {{- end -}}
+          {{- with site.Params.social.instagram -}}
+            <li><a href="{{ . }}" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+          {{- end -}}
+          {{- with site.Params.social.letterboxd -}}
+            <li><a href="{{ . }}" target="_blank" rel="noopener noreferrer">Letterboxd</a></li>
+          {{- end -}}
+          {{- with site.Params.social.youtube -}}
+            <li><a href="{{ . }}" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+          {{- end -}}
+          {{- with site.Params.social.imdb -}}
+            <li><a href="{{ . }}" target="_blank" rel="noopener noreferrer">IMDb</a></li>
+          {{- end -}}
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="container site-footer__bottom">
+    <p>&copy; {{ now.Format "2006" }} {{ site.Params.copyrightName | default site.Title }}. Tous droits réservés.</p>
+    {{- with site.Params.location -}}
+      <p class="mono-meta">{{ . }}</p>
+    {{- end -}}
+  </div>
+</footer>

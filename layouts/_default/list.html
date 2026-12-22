@@ -1,0 +1,26 @@
+{{ define "main" }}
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow">Archives</p>
+    <h1 class="page-hero__title">{{ .Title }}</h1>
+  </div>
+</section>
+
+<section class="section section--tight-top">
+  <div class="container">
+    <div class="archive-list">
+      {{- range .Pages -}}
+        <article class="archive-list__item">
+          <a href="{{ .RelPermalink }}" class="archive-list__link">
+            <span class="archive-list__section mono-meta">
+              {{- if eq .Section "photography" }}Photographie{{ else if eq .Section "films" }}Films{{ else }}{{ .Section | title }}{{ end -}}
+            </span>
+            <h2 class="archive-list__title">{{ .Title }}</h2>
+            {{- with .Params.year }}<span class="mono-meta">{{ . }}</span>{{ end -}}
+          </a>
+        </article>
+      {{- end -}}
+    </div>
+  </div>
+</section>
+{{ end }}

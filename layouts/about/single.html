@@ -1,0 +1,97 @@
+{{ define "main" }}
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow">Biographie</p>
+    <h1 class="page-hero__title">{{ .Title }}</h1>
+    {{- with .Params.subtitle -}}
+      <p class="page-hero__subtitle">{{ . }}</p>
+    {{- end -}}
+  </div>
+</section>
+
+<section class="section section--tight-top">
+  <div class="container about-grid">
+    <div class="about-portrait">
+      {{- with .Params.portrait -}}
+        <div class="about-portrait__frame">
+          {{- partial "image.html" (dict "page" $ "src" . "alt" ($.Params.portrait_alt | default "Portrait du réalisateur") "class" "about-portrait__img" "sizes" "(max-width: 900px) 100vw, 40vw" "loading" "eager") -}}
+        </div>
+      {{- end -}}
+      {{- with .Params.portrait_caption -}}
+        <p class="about-portrait__caption mono-meta">{{ . }}</p>
+      {{- end -}}
+
+      {{- with .Params.facts -}}
+      <dl class="facts-card">
+        {{- range . -}}
+          <div class="facts-card__row">
+            <dt class="mono-meta">{{ .label }}</dt>
+            <dd>{{ .value }}</dd>
+          </div>
+        {{- end -}}
+      </dl>
+      {{- end -}}
+    </div>
+
+    <div class="about-body">
+      <div class="prose prose--large">
+        {{ .Content }}
+      </div>
+
+      {{- with .Params.awards -}}
+      <div class="about-block">
+        <h2 class="sub-heading">Prix &amp; Sélections en festivals</h2>
+        <ul class="awards-list">
+          {{- range . -}}
+            <li class="awards-list__item">
+              <span class="awards-list__year mono-meta">{{ .year }}</span>
+              <div class="awards-list__main">
+                <strong>{{ .festival }}</strong>
+                <span class="awards-list__work">{{ .work }}</span>
+              </div>
+              <span class="awards-list__distinction mono-meta">{{ .distinction }}</span>
+            </li>
+          {{- end -}}
+        </ul>
+      </div>
+      {{- end -}}
+
+      {{- with .Params.exhibitions -}}
+      <div class="about-block">
+        <h2 class="sub-heading">Expositions &amp; Publications</h2>
+        <ul class="awards-list">
+          {{- range . -}}
+            <li class="awards-list__item">
+              <span class="awards-list__year mono-meta">{{ .year }}</span>
+              <div class="awards-list__main">
+                <strong>{{ .title }}</strong>
+                <span class="awards-list__work">{{ .venue }}</span>
+              </div>
+              <span class="awards-list__distinction mono-meta">{{ .type }}</span>
+            </li>
+          {{- end -}}
+        </ul>
+      </div>
+      {{- end -}}
+
+      {{- with .Params.equipment -}}
+      <div class="about-block">
+        <h2 class="sub-heading">Caméras &amp; Formats</h2>
+        <ul class="gear-tags mono-meta">
+          {{- range . -}}
+            <li>{{ . }}</li>
+          {{- end -}}
+        </ul>
+      </div>
+      {{- end -}}
+
+      <div class="about-cta">
+        <a class="btn btn--primary" href="{{ "/contact/" | relURL }}">Prendre contact</a>
+        {{- with .Params.press_kit -}}
+          <a class="btn btn--ghost" href="{{ partial "resolve-url.html" . }}" target="_blank" rel="noopener noreferrer">Télécharger le dossier de presse (PDF)</a>
+        {{- end -}}
+      </div>
+    </div>
+  </div>
+</section>
+{{ end }}

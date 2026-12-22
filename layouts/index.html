@@ -1,0 +1,188 @@
+{{ define "main" }}
+{{- $reel := site.Params.reel -}}
+{{- $reelPlayer := $reel.player -}}
+{{- $reelType := lower ($reelPlayer.type | default "mp4") -}}
+{{- $reelPosterURL := "" -}}
+{{- with $reel.poster -}}
+  {{- $reelPosterURL = partial "image-url.html" (dict "page" $ "src" . "maxWidth" 2200) -}}
+{{- end -}}
+{{- $ambientURL := "" -}}
+{{- with $reel.ambientVideo -}}
+  {{- $ambientURL = partial "resolve-url.html" . -}}
+{{- end -}}
+
+<section class="hero-reel">
+  <div class="hero-reel__backdrop" aria-hidden="true">
+    {{- if $reel.poster -}}
+      {{- partial "image.html" (dict "page" . "src" $reel.poster "alt" "" "class" "hero-reel__poster" "sizes" "100vw" "loading" "eager" "fetchpriority" "high") -}}
+    {{- end -}}
+    {{- if $ambientURL -}}
+      <video class="hero-reel__ambient" autoplay muted loop playsinline preload="metadata"{{- with $reelPosterURL }} poster="{{ . }}"{{ end }}>
+        <source src="{{ $ambientURL }}" type="video/mp4">
+      </video>
+    {{- end -}}
+    <div class="hero-reel__vignette"></div>
+    <div class="hero-reel__grain"></div>
+  </div>
+
+  <div class="container hero-reel__content">
+    {{- with $reel.eyebrow -}}
+      <p class="eyebrow">{{ . }}</p>
+    {{- end -}}
+
+    <h1 class="hero-reel__title">{{ $reel.headline | default site.Title }}</h1>
+
+    {{- with $reel.subheadline -}}
+      <p class="hero-reel__subtitle">{{ . }}</p>
+    {{- end -}}
+
+    <div class="hero-reel__actions">
+      {{- if eq $reelType "external" -}}
+        <a class="btn btn--primary" href="{{ $reelPlayer.url }}" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          <span>{{ $reel.ctaLabel | default "Voir la bande démo" }}</span>
+          {{- with $reel.runtime }}<span class="btn__meta mono-meta">{{ . }}</span>{{ end -}}
+        </a>
+      {{- else -}}
+        <button type="button" class="btn btn--primary" data-reel-open aria-haspopup="dialog" aria-controls="reel-modal">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          <span>{{ $reel.ctaLabel | default "Voir la bande démo" }}</span>
+          {{- with $reel.runtime }}<span class="btn__meta mono-meta">{{ . }}</span>{{ end -}}
+        </button>
+      {{- end -}}
+
+      <a class="btn btn--ghost" href="{{ "/films/" | relURL }}">Explorer les films</a>
+      <a class="btn btn--ghost" href="{{ "/photographie/" | relURL }}">Photographie</a>
+    </div>
+  </div>
+
+  <div class="hero-reel__scroll mono-meta" aria-hidden="true">
+    <span>Défiler</span>
+    <span class="hero-reel__scroll-line"></span>
+  </div>
+</section>
+
+{{- /* Courts métrages à l'affiche */ -}}
+{{- $allFilms := where site.RegularPages "Section" "films" -}}
+{{- $featuredFilms := where $allFilms "Params.featured" true -}}
+{{- if eq (len $featuredFilms) 0 -}}
+  {{- $featuredFilms = first 4 $allFilms -}}
+{{- end -}}
+
+{{- if gt (len $featuredFilms) 0 -}}
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Sélection cinéma</p>
+        <h2 class="section-title">Courts métrages à l'affiche</h2>
+      </div>
+      <a class="section-link" href="{{ "/films/" | relURL }}">Tous les films ({{ len $allFilms }}) <span aria-hidden="true">&rarr;</span></a>
+    </div>
+
+    <div class="films-grid films-grid--featured">
+      {{- range $featuredFilms.ByWeight -}}
+        {{- partial "film-card.html" . -}}
+      {{- end -}}
+    </div>
+  </div>
+</section>
+{{- end -}}
+
+{{- /* Séries photographiques choisies */ -}}
+{{- $allSeries := where site.RegularPages "Section" "photography" -}}
+{{- $featuredSeries := where $allSeries "Params.featured" true -}}
+{{- if eq (len $featuredSeries) 0 -}}
+  {{- $featuredSeries = first 3 $allSeries -}}
+{{- end -}}
+
+{{- if gt (len $featuredSeries) 0 -}}
+<section class="section section--tinted">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Photographie</p>
+        <h2 class="section-title">Séries choisies</h2>
+      </div>
+      <a class="section-link" href="{{ "/photographie/" | relURL }}">Toutes les galeries ({{ len $allSeries }}) <span aria-hidden="true">&rarr;</span></a>
+    </div>
+
+    <div class="photo-series-grid">
+      {{- range $featuredSeries.ByWeight -}}
+        {{- $series := . -}}
+        <article class="series-card">
+          <a class="series-card__link" href="{{ $series.RelPermalink }}">
+            <div class="series-card__media">
+              {{- with $series.Params.cover -}}
+                {{- partial "image.html" (dict "page" $series "src" . "alt" (printf "%s — photographie de couverture" $series.Title) "class" "series-card__img" "sizes" "(max-width: 900px) 100vw, 33vw") -}}
+              {{- end -}}
+              {{- with $series.Params.photos -}}
+                <span class="series-card__count mono-meta">{{ len . }} planches</span>
+              {{- end -}}
+            </div>
+            <div class="series-card__body">
+              <div class="series-card__top">
+                <h3 class="series-card__title">{{ $series.Title }}</h3>
+                {{- with $series.Params.year -}}
+                  <span class="mono-meta">{{ . }}</span>
+                {{- end -}}
+              </div>
+              <p class="series-card__meta mono-meta">
+                {{- with $series.Params.location }}{{ . }}{{ end -}}
+                {{- with $series.Params.camera }} · {{ . }}{{ end -}}
+              </p>
+            </div>
+          </a>
+        </article>
+      {{- end -}}
+    </div>
+  </div>
+</section>
+{{- end -}}
+
+{{- /* Démarche & Contact */ -}}
+<section class="section statement-band">
+  <div class="container statement-band__inner">
+    <div class="statement-band__copy">
+      <p class="eyebrow">Démarche</p>
+      <h2 class="statement-band__quote">
+        {{ .Content | plainify | default "Entre cinéma de fiction, documentaire atmosphérique et photographie argentique — attentif aux architectures silencieuses, à la lumière nocturne et aux visages saisis sans hâte." }}
+      </h2>
+    </div>
+    <div class="statement-band__cta">
+      <a class="btn btn--ghost" href="{{ "/a-propos/" | relURL }}">Biographie &amp; Prix</a>
+      <a class="btn btn--primary" href="{{ "/contact/" | relURL }}">Contact &amp; Visionnages</a>
+    </div>
+  </div>
+</section>
+
+{{- /* Modale Bande démo */ -}}
+{{- if ne $reelType "external" -}}
+  {{- $modalSrc := "" -}}
+  {{- if eq $reelType "vimeo" -}}
+    {{- $h := "" -}}
+    {{- with $reelPlayer.hash }}{{ $h = printf "h=%s&" . }}{{ end -}}
+    {{- $modalSrc = printf "https://player.vimeo.com/video/%s?%sautoplay=1&dnt=1&title=0&byline=0&portrait=0&color=d4a35a" $reelPlayer.id $h -}}
+  {{- else if eq $reelType "youtube" -}}
+    {{- $modalSrc = printf "https://www.youtube-nocookie.com/embed/%s?autoplay=1&rel=0&modestbranding=1" $reelPlayer.id -}}
+  {{- else if eq $reelType "mp4" -}}
+    {{- $modalSrc = partial "resolve-url.html" $reelPlayer.src -}}
+  {{- end -}}
+
+  <div class="reel-modal" id="reel-modal" role="dialog" aria-modal="true" aria-label="Lecteur de la bande démo" hidden
+       data-reel-type="{{ $reelType }}"
+       data-reel-src="{{ $modalSrc }}"
+       data-reel-poster="{{ $reelPosterURL }}">
+    <div class="reel-modal__backdrop" data-reel-close></div>
+    <div class="reel-modal__dialog">
+      <div class="reel-modal__bar">
+        <span class="mono-meta">{{ $reel.eyebrow | default "Bande démo" }}</span>
+        <button type="button" class="lightbox__close" data-reel-close aria-label="Fermer la bande démo">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="reel-modal__stage" id="reel-modal-stage"></div>
+    </div>
+  </div>
+{{- end -}}
+{{ end }}

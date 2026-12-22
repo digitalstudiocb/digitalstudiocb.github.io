@@ -1,0 +1,175 @@
+{{ define "main" }}
+{{- $page := . -}}
+
+<article class="film-detail">
+  <div class="film-theater">
+    <div class="container container--wide">
+      <nav class="breadcrumb mono-meta" aria-label="Fil d'Ariane">
+        <a href="{{ "/films/" | relURL }}">&larr; Tous les courts métrages</a>
+        {{- with .Params.year }}<span>{{ . }}</span>{{ end -}}
+      </nav>
+
+      {{- partial "video-player.html" (dict
+        "page" .
+        "player" .Params.player
+        "poster" .Params.poster
+        "title" .Title
+        "aspect" .Params.aspect_ratio
+      ) -}}
+    </div>
+  </div>
+
+  <div class="container film-detail__header">
+    <div class="film-detail__headline">
+      <div class="film-detail__tags mono-meta">
+        {{- with .Params.genre }}<span>{{ . }}</span>{{ end -}}
+        {{- with .Params.year }}<span aria-hidden="true">·</span><span>{{ . }}</span>{{ end -}}
+        {{- with .Params.runtime }}<span aria-hidden="true">·</span><span>{{ . }}</span>{{ end -}}
+      </div>
+      <h1 class="film-detail__title">{{ .Title }}</h1>
+      {{- with .Params.logline -}}
+        <p class="film-detail__logline">{{ . }}</p>
+      {{- end -}}
+    </div>
+
+    <dl class="specs-strip">
+      {{- with .Params.role -}}
+        <div class="specs-strip__item">
+          <dt class="mono-meta">Rôle</dt>
+          <dd>{{ . }}</dd>
+        </div>
+      {{- end -}}
+      {{- with .Params.format -}}
+        <div class="specs-strip__item">
+          <dt class="mono-meta">Format</dt>
+          <dd>{{ . }}</dd>
+        </div>
+      {{- end -}}
+      {{- with .Params.aspect_ratio -}}
+        <div class="specs-strip__item">
+          <dt class="mono-meta">Ratio</dt>
+          <dd>{{ . }}</dd>
+        </div>
+      {{- end -}}
+      {{- with .Params.runtime -}}
+        <div class="specs-strip__item">
+          <dt class="mono-meta">Durée</dt>
+          <dd>{{ . }}</dd>
+        </div>
+      {{- end -}}
+    </dl>
+  </div>
+
+  {{- with .Params.laurels -}}
+  <div class="container film-laurels">
+    <ul class="laurel-list" aria-label="Sélections en festivals et distinctions">
+      {{- range . -}}
+        <li class="laurel-badge">
+          <svg class="laurel-badge__icon" viewBox="0 0 24 40" width="16" height="28" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+            <path d="M18 36C10 31 6 23 8 12M11 30c-4-1-6-4-6-7M9 23c-4-1-5-4-5-7M9 16c-3-1-4-4-3-7M12 10c-2-2-2-5 0-7"/>
+          </svg>
+          <div class="laurel-badge__text">
+            <span class="laurel-badge__distinction mono-meta">{{ .distinction }}</span>
+            <strong class="laurel-badge__festival">{{ .festival }}</strong>
+            {{- with .year }}<span class="laurel-badge__year mono-meta">{{ . }}</span>{{ end -}}
+          </div>
+          <svg class="laurel-badge__icon laurel-badge__icon--right" viewBox="0 0 24 40" width="16" height="28" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+            <path d="M18 36C10 31 6 23 8 12M11 30c-4-1-6-4-6-7M9 23c-4-1-5-4-5-7M9 16c-3-1-4-4-3-7M12 10c-2-2-2-5 0-7"/>
+          </svg>
+        </li>
+      {{- end -}}
+    </ul>
+  </div>
+  {{- end -}}
+
+  <div class="container film-detail__grid">
+    <div class="prose">
+      <h2 class="sub-heading">Note d'intention</h2>
+      {{ .Content }}
+    </div>
+
+    {{- with .Params.credits -}}
+    <aside class="credits-panel">
+      <h2 class="sub-heading">Générique</h2>
+      <dl class="credits-list">
+        {{- range . -}}
+          <div class="credits-list__row">
+            <dt class="mono-meta">{{ .role }}</dt>
+            <dd>{{ .name }}</dd>
+          </div>
+        {{- end -}}
+      </dl>
+    </aside>
+    {{- end -}}
+  </div>
+
+  {{- with .Params.stills -}}
+  <section class="section film-stills">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Photogrammes</p>
+          <h2 class="section-title">Images du film</h2>
+        </div>
+        <span class="mono-meta">Cliquez sur une image pour l'agrandir</span>
+      </div>
+
+      <div class="stills-grid" data-lightbox-group="film-stills">
+        {{- range $idx, $still := . -}}
+          {{- $fullURL := partial "image-url.html" (dict "page" $page "src" $still.src "maxWidth" 2200) -}}
+          {{- $caption := $still.caption | default (printf "%s — Plan %02d" $page.Title (add $idx 1)) -}}
+          <figure class="still-item">
+            <button
+              type="button"
+              class="still-item__trigger"
+              data-lightbox-trigger
+              data-full="{{ $fullURL }}"
+              data-title="{{ $page.Title }} — Plan {{ printf "%02d" (add $idx 1) }}"
+              data-caption="{{ $caption }}"
+              data-exif="{{ $page.Params.format | default "" }}{{ with $page.Params.aspect_ratio }} · {{ . }}{{ end }}"
+              aria-label="Ouvrir le photogramme {{ add $idx 1 }} en plein écran">
+              {{- partial "image.html" (dict "page" $page "src" $still.src "alt" $caption "class" "still-item__img" "sizes" "(max-width: 768px) 100vw, 50vw") -}}
+            </button>
+            {{- with $still.caption -}}
+              <figcaption class="still-item__caption mono-meta">{{ . }}</figcaption>
+            {{- end -}}
+          </figure>
+        {{- end -}}
+      </div>
+    </div>
+  </section>
+  {{- end -}}
+
+  {{- /* Navigation film précédent / suivant */ -}}
+  {{- $films := (where site.RegularPages "Section" "films").ByWeight -}}
+  {{- $prev := false -}}
+  {{- $next := false -}}
+  {{- range $i, $f := $films -}}
+    {{- if eq $f.RelPermalink $page.RelPermalink -}}
+      {{- if gt $i 0 }}{{ $prev = index $films (sub $i 1) }}{{ end -}}
+      {{- if lt (add $i 1) (len $films) }}{{ $next = index $films (add $i 1) }}{{ end -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- if or $prev $next -}}
+  <nav class="container pager-nav" aria-label="Autres films">
+    <div class="pager-nav__slot">
+      {{- with $prev -}}
+        <a class="pager-nav__link" href="{{ .RelPermalink }}">
+          <span class="mono-meta">&larr; Film précédent</span>
+          <strong>{{ .Title }}</strong>
+        </a>
+      {{- end -}}
+    </div>
+    <div class="pager-nav__slot pager-nav__slot--right">
+      {{- with $next -}}
+        <a class="pager-nav__link" href="{{ .RelPermalink }}">
+          <span class="mono-meta">Film suivant &rarr;</span>
+          <strong>{{ .Title }}</strong>
+        </a>
+      {{- end -}}
+    </div>
+  </nav>
+  {{- end -}}
+</article>
+{{ end }}

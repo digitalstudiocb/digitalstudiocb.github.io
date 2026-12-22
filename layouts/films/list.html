@@ -1,0 +1,47 @@
+{{ define "main" }}
+{{- $films := .Pages.ByWeight -}}
+{{- $genres := slice -}}
+{{- range $films -}}
+  {{- with .Params.genre -}}
+    {{- if not (in $genres .) -}}
+      {{- $genres = $genres | append . -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow">Cinéma</p>
+    <h1 class="page-hero__title">{{ .Title }}</h1>
+    {{- with .Params.subtitle -}}
+      <p class="page-hero__subtitle">{{ . }}</p>
+    {{- end -}}
+    {{- if .Content -}}
+      <div class="page-hero__intro">{{ .Content }}</div>
+    {{- end -}}
+  </div>
+</section>
+
+<section class="section section--tight-top">
+  <div class="container" data-filter-root>
+    {{- if gt (len $genres) 1 -}}
+      <div class="filter-bar" role="tablist" aria-label="Filtrer les films par genre">
+        <button type="button" class="filter-pill is-active" data-filter="all" aria-pressed="true">
+          Tous <span class="filter-pill__count">{{ len $films }}</span>
+        </button>
+        {{- range $genres -}}
+          <button type="button" class="filter-pill" data-filter="{{ . | urlize }}" aria-pressed="false">
+            {{ . }}
+          </button>
+        {{- end -}}
+      </div>
+    {{- end -}}
+
+    <div class="films-grid">
+      {{- range $films -}}
+        {{- partial "film-card.html" . -}}
+      {{- end -}}
+    </div>
+  </div>
+</section>
+{{ end }}

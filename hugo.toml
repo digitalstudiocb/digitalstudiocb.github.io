@@ -1,0 +1,109 @@
+# Remplacez baseURL par l'URL de votre site GitHub Pages ou votre nom de domaine avant de déployer.
+# Exemples :
+#   https://utilisateur.github.io/dscb-portfolio/
+#   https://votrenom.com/
+baseURL = "https://digitalstudiocb.github.io/"
+defaultContentLanguage = "fr"
+locale = "fr-FR"
+title = "DSCB — Cinéma & Photographie"
+enableRobotsTXT = true
+
+[pagination]
+  pagerSize = 12
+
+[imaging]
+  resampleFilter = "Lanczos"
+  anchor = "Smart"
+  [imaging.jpeg]
+    quality = 86
+  [imaging.webp]
+    quality = 86
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+
+[permalinks]
+  [permalinks.page]
+    films = "/films/:slugorcontentbasename/"
+    photography = "/photographie/:slugorcontentbasename/"
+  [permalinks.section]
+    photography = "/photographie/"
+
+[taxonomies]
+  category = "categories"
+  tag = "tags"
+
+[menu]
+  [[menu.main]]
+    name = "Accueil"
+    url = "/"
+    weight = 10
+  [[menu.main]]
+    name = "Films"
+    url = "/films/"
+    weight = 20
+  [[menu.main]]
+    name = "Photographie"
+    url = "/photographie/"
+    weight = 30
+  [[menu.main]]
+    name = "À propos"
+    url = "/a-propos/"
+    weight = 40
+  [[menu.main]]
+    name = "Contact"
+    url = "/contact/"
+    weight = 50
+
+[params]
+  brand = "DSCB"
+  tagline = "Réalisateur & Photographe"
+  description = "Sélection de courts métrages de fiction, d'essais visuels et de photographies argentiques 35mm et moyen format."
+  location = "Montréal / Paris"
+  availability = "Disponible pour commandes de fiction, publicité et projets éditoriaux"
+  email = "bonjour@example.com"
+  copyrightName = "Studio DSCB"
+
+  # Configuration de la bande démo (Accueil)
+  # Valeurs acceptées pour reel.player.type : "mp4", "vimeo", "youtube", "external"
+  [params.reel]
+    eyebrow = "Bande démo — 2026"
+    headline = "Des récits façonnés d'ombre, de grain et de tension silencieuse."
+    subheadline = "Courts métrages de fiction et photographie documentaire explorant l'architecture, la mémoire et la présence humaine."
+    ctaLabel = "Voir la bande démo"
+    runtime = "01:48"
+    poster = "images/reel-poster.jpg"
+    # Vidéo d'ambiance muette en boucle derrière le bandeau d'accueil (chemin dans static/ ou URL CDN)
+    ambientVideo = "videos/reel-ambient.mp4"
+
+    [params.reel.player]
+      type = "mp4"
+      src = "videos/reel-demo.mp4"
+      # Pour utiliser Vimeo, passez type à "vimeo" et renseignez id (et hash pour les vidéos privées) :
+      # type = "vimeo"
+      # id = "76979871"
+      # hash = ""
+      # Pour YouTube :
+      # type = "youtube"
+      # id = "dQw4w9WgXcQ"
+      # Pour un lien vers une salle de visionnage externe :
+      # type = "external"
+      # url = "https://vimeo.com/76979871"
+      # label = "Regarder sur Vimeo"
+
+  # Configuration du formulaire de contact
+  # Indiquez votre URL Formspree (https://formspree.io/f/votre-id) ou Web3Forms dans formAction,
+  # ou laissez vide pour utiliser automatiquement un brouillon mailto: prérempli.
+  [params.contact]
+    formAction = ""
+    responseTime = "Réponse habituelle sous 48 heures."
+    representation = "Indépendant — Demandes directes et liens de visionnage festivals bienvenus."
+
+  [params.social]
+    vimeo = "https://vimeo.com/"
+    instagram = "https://instagram.com/"
+    letterboxd = "https://letterboxd.com/"
+    imdb = ""
+    youtube = ""

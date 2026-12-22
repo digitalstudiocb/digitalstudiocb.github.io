@@ -1,0 +1,113 @@
+{{- /* Lecteur vidéo unifié (Vimeo, YouTube, MP4/CDN, lien externe) */ -}}
+{{- $page := .page -}}
+{{- $player := .player -}}
+{{- $type := lower ($player.type | default "external") -}}
+{{- $title := .title | default "Lecteur vidéo" -}}
+{{- $posterPath := .poster | default "" -}}
+{{- $posterURL := "" -}}
+{{- if $posterPath -}}
+  {{- $posterURL = partial "image-url.html" (dict "page" $page "src" $posterPath "maxWidth" 1920) -}}
+{{- end -}}
+
+{{- $aspectStyle := "16 / 9" -}}
+{{- with .aspect -}}
+  {{- if eq . "2.39:1" -}}
+    {{- $aspectStyle = "2.39 / 1" -}}
+  {{- else if eq . "2.35:1" -}}
+    {{- $aspectStyle = "2.35 / 1" -}}
+  {{- else if eq . "1.85:1" -}}
+    {{- $aspectStyle = "1.85 / 1" -}}
+  {{- else if eq . "4:3" -}}
+    {{- $aspectStyle = "4 / 3" -}}
+  {{- else if eq . "1.66:1" -}}
+    {{- $aspectStyle = "1.66 / 1" -}}
+  {{- end -}}
+{{- end -}}
+
+<div class="cinema-player cinema-player--{{ $type }}" style="--player-aspect: {{ $aspectStyle }};">
+  {{- if eq $type "vimeo" -}}
+    {{- $hashParam := "" -}}
+    {{- with $player.hash -}}
+      {{- $hashParam = printf "h=%s&" . -}}
+    {{- end -}}
+    {{- $embedURL := printf "https://player.vimeo.com/video/%s?%sautoplay=1&dnt=1&title=0&byline=0&portrait=0&color=d4a35a" $player.id $hashParam -}}
+    <div class="cinema-player__facade" data-embed-src="{{ $embedURL }}" data-embed-title="{{ $title }}">
+      {{- if $posterPath -}}
+        {{- partial "image.html" (dict "page" $page "src" $posterPath "alt" $title "class" "cinema-player__poster" "sizes" "100vw" "loading" "eager" "fetchpriority" "high") -}}
+      {{- end -}}
+      <div class="cinema-player__scrim"></div>
+      <button type="button" class="cinema-play-btn" aria-label="Lire {{ $title }} sur Vimeo">
+        <span class="cinema-play-btn__ring">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+        <span class="cinema-play-btn__meta">
+          <span class="cinema-play-btn__label">Lancer le film</span>
+          <span class="cinema-play-btn__source mono-meta">Diffusion Vimeo</span>
+        </span>
+      </button>
+    </div>
+
+  {{- else if eq $type "youtube" -}}
+    {{- $embedURL := printf "https://www.youtube-nocookie.com/embed/%s?autoplay=1&rel=0&modestbranding=1" $player.id -}}
+    <div class="cinema-player__facade" data-embed-src="{{ $embedURL }}" data-embed-title="{{ $title }}">
+      {{- if $posterPath -}}
+        {{- partial "image.html" (dict "page" $page "src" $posterPath "alt" $title "class" "cinema-player__poster" "sizes" "100vw" "loading" "eager" "fetchpriority" "high") -}}
+      {{- end -}}
+      <div class="cinema-player__scrim"></div>
+      <button type="button" class="cinema-play-btn" aria-label="Lire {{ $title }} sur YouTube">
+        <span class="cinema-play-btn__ring">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+        <span class="cinema-play-btn__meta">
+          <span class="cinema-play-btn__label">Lancer le film</span>
+          <span class="cinema-play-btn__source mono-meta">YouTube HD</span>
+        </span>
+      </button>
+    </div>
+
+  {{- else if eq $type "mp4" -}}
+    {{- $videoSrc := "" -}}
+    {{- if and $page $player.src -}}
+      {{- $res := $page.Resources.GetMatch $player.src -}}
+      {{- if $res -}}
+        {{- $videoSrc = $res.RelPermalink -}}
+      {{- else -}}
+        {{- $videoSrc = partial "resolve-url.html" $player.src -}}
+      {{- end -}}
+    {{- else if $player.src -}}
+      {{- $videoSrc = partial "resolve-url.html" $player.src -}}
+    {{- end -}}
+    <video
+      class="cinema-player__video"
+      controls
+      playsinline
+      preload="metadata"
+      {{- with $posterURL }} poster="{{ . }}"{{ end }}
+      aria-label="{{ $title }}">
+      <source src="{{ $videoSrc }}" type="video/mp4">
+      {{- with $player.captions -}}
+        <track kind="captions" src="{{ partial "resolve-url.html" . }}" srclang="fr" label="Français">
+      {{- end -}}
+      Votre navigateur ne prend pas en charge la lecture vidéo HTML5.
+    </video>
+
+  {{- else -}}
+    {{- $extURL := $player.url | default "#" -}}
+    {{- $extLabel := $player.label | default "Voir sur un lecteur externe" -}}
+    <a class="cinema-player__external" href="{{ $extURL }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $extLabel }} — {{ $title }}">
+      {{- if $posterPath -}}
+        {{- partial "image.html" (dict "page" $page "src" $posterPath "alt" $title "class" "cinema-player__poster" "sizes" "100vw" "loading" "eager" "fetchpriority" "high") -}}
+      {{- end -}}
+      <div class="cinema-player__scrim"></div>
+      <span class="cinema-play-btn">
+        <span class="cinema-play-btn__ring">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg>
+        </span>
+        <span class="cinema-play-btn__meta">
+          <span class="cinema-play-btn__label">{{ $extLabel }}</span>
+          <span class="cinema-play-btn__source mono-meta">Ouvre un lecteur externe</span>
+        </span>
+      </span>
+    </a>
+  {{- end -}}
+</div>

@@ -1,0 +1,74 @@
+{{- /* Carte de film avec aperçu vidéo en boucle au survol */ -}}
+{{- $page := . -}}
+{{- $previewURL := "" -}}
+{{- with $page.Params.preview_video -}}
+  {{- $res := $page.Resources.GetMatch . -}}
+  {{- if $res -}}
+    {{- $previewURL = $res.RelPermalink -}}
+  {{- else -}}
+    {{- $previewURL = partial "resolve-url.html" . -}}
+  {{- end -}}
+{{- end -}}
+{{- $playerType := lower ($page.Params.player.type | default "vimeo") -}}
+{{- $genre := $page.Params.genre | default "Court métrage" -}}
+
+<article class="film-card" data-filter-item data-category="{{ $genre | urlize }}">
+  <a class="film-card__link" href="{{ $page.RelPermalink }}" aria-label="{{ $page.Title }} ({{ $page.Params.year }})">
+    <div class="film-card__media{{ if $previewURL }} has-preview{{ end }}">
+      {{- with $page.Params.poster -}}
+        {{- partial "image.html" (dict "page" $page "src" . "alt" (printf "%s — image du film" $page.Title) "class" "film-card__poster" "sizes" "(max-width: 900px) 100vw, 50vw") -}}
+      {{- end -}}
+
+      {{- if $previewURL -}}
+        <video
+          class="film-card__preview"
+          muted
+          loop
+          playsinline
+          preload="none"
+          aria-hidden="true"
+          data-preview-src="{{ $previewURL }}">
+        </video>
+      {{- end -}}
+
+      <div class="film-card__overlay">
+        <div class="film-card__badges">
+          {{- if $previewURL -}}
+            <span class="badge badge--subtle">Extrait</span>
+          {{- end -}}
+          {{- if eq $playerType "external" -}}
+            <span class="badge badge--subtle">Externe</span>
+          {{- else if eq $playerType "mp4" -}}
+            <span class="badge badge--subtle">Flux direct</span>
+          {{- end -}}
+        </div>
+        {{- with $page.Params.runtime -}}
+          <span class="film-card__runtime mono-meta">{{ . }}</span>
+        {{- end -}}
+      </div>
+    </div>
+
+    <div class="film-card__body">
+      <div class="film-card__header">
+        <h3 class="film-card__title">{{ $page.Title }}</h3>
+        {{- with $page.Params.year -}}
+          <span class="film-card__year mono-meta">{{ . }}</span>
+        {{- end -}}
+      </div>
+      {{- with $page.Params.logline -}}
+        <p class="film-card__logline">{{ . }}</p>
+      {{- end -}}
+      <div class="film-card__meta mono-meta">
+        <span>{{ $genre }}</span>
+        {{- with $page.Params.role -}}
+          <span aria-hidden="true">·</span>
+          <span>{{ . }}</span>
+        {{- end -}}
+        {{- with $page.Params.laurels -}}
+          <span aria-hidden="true">·</span>
+          <span class="text-accent">{{ len . }} {{ cond (eq (len .) 1) "Sélection" "Sélections" }}</span>
+        {{- end -}}
+      </div>
+    </div>
+  </a>
+</article>

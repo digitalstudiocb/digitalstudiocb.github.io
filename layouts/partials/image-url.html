@@ -1,0 +1,22 @@
+{{- /* Returns an optimized URL for an image (page bundle resource, asset, static, or external) */ -}}
+{{- $page := .page -}}
+{{- $src := .src -}}
+{{- $maxWidth := .maxWidth | default 2000 -}}
+{{- $res := false -}}
+{{- if and $page $src -}}
+  {{- $res = $page.Resources.GetMatch $src -}}
+{{- end -}}
+{{- if and (not $res) $src -}}
+  {{- $res = resources.Get $src -}}
+{{- end -}}
+{{- if $res -}}
+  {{- if gt $res.Width $maxWidth -}}
+    {{- $out := $res.Resize (printf "%dx webp q88" $maxWidth) -}}
+    {{- $out.RelPermalink -}}
+  {{- else -}}
+    {{- $out := $res.Resize (printf "%dx webp q88" $res.Width) -}}
+    {{- $out.RelPermalink -}}
+  {{- end -}}
+{{- else if $src -}}
+  {{- partial "resolve-url.html" $src -}}
+{{- end -}}

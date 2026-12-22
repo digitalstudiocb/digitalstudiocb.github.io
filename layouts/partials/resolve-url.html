@@ -1,0 +1,6 @@
+{{- $src := . -}}
+{{- if or (hasPrefix $src "http://") (hasPrefix $src "https://") (hasPrefix $src "data:") -}}
+  {{- $src -}}
+{{- else -}}
+  {{- $src | relURL -}}
+{{- end -}}

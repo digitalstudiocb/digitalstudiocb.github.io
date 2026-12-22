@@ -24,7 +24,7 @@ Lancez le serveur local Hugo avec rechargement automatique :
 hugo server -D
 ```
 
-Puis ouvrez `http://localhost:1313/dscb-portfolio/` dans votre navigateur.
+Puis ouvrez `http://localhost:1313/` dans votre navigateur.
 
 Pour compiler le site en production localement :
 

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.Locale | default "fr" }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} — {{ site.Params.brand | default site.Title }}{{ end }}</title>
+  {{- $desc := .Params.logline | default .RawSummary | default .Description | default site.Params.description -}}
+  <meta name="description" content="{{ $desc }}">
+  <meta name="theme-color" content="#09090b">
+
+  {{- /* Open Graph & Twitter */ -}}
+  <meta property="og:title" content="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }}{{ end }}">
+  <meta property="og:description" content="{{ $desc }}">
+  <meta property="og:type" content="{{ if .IsHome }}website{{ else }}article{{ end }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  {{- $ogImage := "" -}}
+  {{- with (.Params.poster | default .Params.cover | default site.Params.reel.poster) -}}
+    {{- $ogImage = partial "image-url.html" (dict "page" $ "src" . "maxWidth" 1600) -}}
+  {{- end -}}
+  {{- with $ogImage -}}
+    <meta property="og:image" content="{{ . | absURL }}">
+    <meta name="twitter:card" content="summary_large_image">
+  {{- else -}}
+    <meta name="twitter:card" content="summary">
+  {{- end -}}
+
+  {{- /* Typographie : Serif éditorial + Sans géométrique + Monospace */ -}}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  {{- $css := resources.Get "css/main.css" | minify | fingerprint -}}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+
+  {{- block "head" . }}{{ end -}}
+</head>
+<body class="page-{{ .Kind }}{{ with .Section }} section-{{ . }}{{ end }}">
+  <a class="skip-link" href="#main-content">Aller au contenu</a>
+
+  {{- partial "header.html" . -}}
+
+  <main id="main-content" class="site-main">
+    {{- block "main" . }}{{ end -}}
+  </main>
+
+  {{- partial "footer.html" . -}}
+  {{- partial "lightbox.html" . -}}
+
+  {{- $js := resources.Get "js/main.js" | minify | fingerprint -}}
+  <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+</body>
+</html>

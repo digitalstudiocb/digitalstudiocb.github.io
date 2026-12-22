@@ -1,0 +1,53 @@
+<header class="site-header" id="site-header">
+  <div class="container site-header__inner">
+    <a class="site-brand" href="{{ "/" | relURL }}" aria-label="{{ site.Title }} — Accueil">
+      <span class="site-brand__mark" aria-hidden="true"></span>
+      <span class="site-brand__text">{{ site.Params.brand | default site.Title }}</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Navigation principale">
+      <ul class="site-nav__list">
+        {{- $current := . -}}
+        {{- range site.Menus.main -}}
+          {{- $menuURL := .URL | relURL -}}
+          {{- $isHome := eq .URL "/" -}}
+          {{- $active := false -}}
+          {{- if $isHome -}}
+            {{- $active = $current.IsHome -}}
+          {{- else -}}
+            {{- $active = or ($current.IsMenuCurrent "main" .) ($current.HasMenuCurrent "main" .) (hasPrefix $current.RelPermalink $menuURL) -}}
+          {{- end -}}
+          <li>
+            <a href="{{ $menuURL }}" class="site-nav__link{{ if $active }} is-active{{ end }}"{{ if $active }} aria-current="page"{{ end }}>
+              {{ .Name }}
+            </a>
+          </li>
+        {{- end -}}
+      </ul>
+    </nav>
+
+    <button class="nav-toggle" type="button" aria-label="Ouvrir le menu de navigation" aria-expanded="false" aria-controls="mobile-nav">
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <div class="mobile-nav" id="mobile-nav" hidden>
+    <nav aria-label="Navigation mobile">
+      <ul class="mobile-nav__list">
+        {{- $current := . -}}
+        {{- range site.Menus.main -}}
+          {{- $menuURL := .URL | relURL -}}
+          {{- $isHome := eq .URL "/" -}}
+          {{- $active := cond $isHome $current.IsHome (hasPrefix $current.RelPermalink $menuURL) -}}
+          <li>
+            <a href="{{ $menuURL }}" class="mobile-nav__link{{ if $active }} is-active{{ end }}">{{ .Name }}</a>
+          </li>
+        {{- end -}}
+      </ul>
+      {{- with site.Params.email -}}
+        <a class="mobile-nav__email" href="mailto:{{ . }}">{{ . }}</a>
+      {{- end -}}
+    </nav>
+  </div>
+</header>

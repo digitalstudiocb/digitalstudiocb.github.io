@@ -1,0 +1,29 @@
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visionneuse d'images" hidden>
+  <div class="lightbox__backdrop" data-lightbox-close></div>
+
+  <div class="lightbox__chrome">
+    <div class="lightbox__counter mono-meta" id="lightbox-counter">01 / 01</div>
+    <button type="button" class="lightbox__close" data-lightbox-close aria-label="Fermer la visionneuse (Échap)">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+
+  <button type="button" class="lightbox__nav lightbox__nav--prev" id="lightbox-prev" aria-label="Photographie précédente">
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+  </button>
+
+  <figure class="lightbox__stage">
+    <img class="lightbox__img" id="lightbox-img" src="" alt="">
+    <figcaption class="lightbox__caption">
+      <div class="lightbox__caption-main">
+        <strong class="lightbox__title" id="lightbox-title"></strong>
+        <span class="lightbox__desc" id="lightbox-desc"></span>
+      </div>
+      <div class="lightbox__exif mono-meta" id="lightbox-exif"></div>
+    </figcaption>
+  </figure>
+
+  <button type="button" class="lightbox__nav lightbox__nav--next" id="lightbox-next" aria-label="Photographie suivante">
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+  </button>
+</div>

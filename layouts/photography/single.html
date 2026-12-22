@@ -1,0 +1,109 @@
+{{ define "main" }}
+{{- $page := . -}}
+
+<article class="photo-gallery-page">
+  <header class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb mono-meta" aria-label="Fil d'Ariane">
+        <a href="{{ "/photographie/" | relURL }}">&larr; Toutes les photographies</a>
+        {{- with .Params.categories -}}
+          <span>{{ delimit . " · " }}</span>
+        {{- end -}}
+      </nav>
+
+      <h1 class="page-hero__title">{{ .Title }}</h1>
+
+      <div class="gallery-meta mono-meta">
+        {{- with .Params.location }}<span>{{ . }}</span>{{ end -}}
+        {{- with .Params.year }}<span aria-hidden="true">·</span><span>{{ . }}</span>{{ end -}}
+        {{- with .Params.camera }}<span aria-hidden="true">·</span><span>{{ . }}</span>{{ end -}}
+        {{- with .Params.photos }}<span aria-hidden="true">·</span><span>{{ len . }} planches</span>{{ end -}}
+      </div>
+
+      {{- with .RawSummary -}}
+        <p class="page-hero__subtitle">{{ . }}</p>
+      {{- end -}}
+
+      {{- if .Content -}}
+        <div class="prose gallery-notes">{{ .Content }}</div>
+      {{- end -}}
+    </div>
+  </header>
+
+  <section class="section section--tight-top">
+    <div class="container container--wide">
+      <div class="gallery-grid" data-lightbox-group="gallery-{{ .File.ContentBaseName }}">
+        {{- range $idx, $photo := .Params.photos -}}
+          {{- $fullURL := partial "image-url.html" (dict "page" $page "src" $photo.src "maxWidth" 2400) -}}
+          {{- $title := $photo.title | default (printf "Planche %02d" (add $idx 1)) -}}
+          {{- $caption := $photo.caption | default "" -}}
+          {{- $exifParts := slice -}}
+          {{- with $photo.camera }}{{ $exifParts = $exifParts | append . }}{{ end -}}
+          {{- with $photo.stock }}{{ $exifParts = $exifParts | append . }}{{ end -}}
+          {{- $exif := delimit $exifParts " · " -}}
+          {{- $aspectClass := "" -}}
+          {{- if eq $photo.aspect "wide" -}}
+            {{- $aspectClass = " gallery-tile--wide" -}}
+          {{- else if eq $photo.aspect "portrait" -}}
+            {{- $aspectClass = " gallery-tile--portrait" -}}
+          {{- end -}}
+
+          <figure class="gallery-tile{{ $aspectClass }}">
+            <button
+              type="button"
+              class="gallery-tile__trigger"
+              data-lightbox-trigger
+              data-full="{{ $fullURL }}"
+              data-title="{{ $title }}"
+              data-caption="{{ $caption }}"
+              data-exif="{{ $exif }}"
+              aria-label="Afficher {{ $title }} en plein écran">
+              {{- partial "image.html" (dict "page" $page "src" $photo.src "alt" (cond (ne $caption "") $caption $title) "class" "gallery-tile__img" "sizes" "(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw") -}}
+              <span class="gallery-tile__hover" aria-hidden="true">
+                <span class="gallery-tile__plate mono-meta">{{ printf "%02d" (add $idx 1) }}</span>
+                <span class="gallery-tile__expand">Agrandir</span>
+              </span>
+            </button>
+            <figcaption class="gallery-tile__meta">
+              <span class="gallery-tile__title">{{ $title }}</span>
+              {{- with $exif }}<span class="gallery-tile__exif mono-meta">{{ . }}</span>{{ end -}}
+            </figcaption>
+          </figure>
+        {{- end -}}
+      </div>
+    </div>
+  </section>
+
+  {{- /* Navigation série précédente / suivante */ -}}
+  {{- $series := (where site.RegularPages "Section" "photography").ByWeight -}}
+  {{- $prev := false -}}
+  {{- $next := false -}}
+  {{- range $i, $s := $series -}}
+    {{- if eq $s.RelPermalink $page.RelPermalink -}}
+      {{- if gt $i 0 }}{{ $prev = index $series (sub $i 1) }}{{ end -}}
+      {{- if lt (add $i 1) (len $series) }}{{ $next = index $series (add $i 1) }}{{ end -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- if or $prev $next -}}
+  <nav class="container pager-nav" aria-label="Autres séries photographiques">
+    <div class="pager-nav__slot">
+      {{- with $prev -}}
+        <a class="pager-nav__link" href="{{ .RelPermalink }}">
+          <span class="mono-meta">&larr; Série précédente</span>
+          <strong>{{ .Title }}</strong>
+        </a>
+      {{- end -}}
+    </div>
+    <div class="pager-nav__slot pager-nav__slot--right">
+      {{- with $next -}}
+        <a class="pager-nav__link" href="{{ .RelPermalink }}">
+          <span class="mono-meta">Série suivante &rarr;</span>
+          <strong>{{ .Title }}</strong>
+        </a>
+      {{- end -}}
+    </div>
+  </nav>
+  {{- end -}}
+</article>
+{{ end }}

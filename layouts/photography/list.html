@@ -1,0 +1,81 @@
+{{ define "main" }}
+{{- $seriesList := .Pages.ByWeight -}}
+{{- $categories := slice -}}
+{{- range $seriesList -}}
+  {{- range .Params.categories -}}
+    {{- if not (in $categories .) -}}
+      {{- $categories = $categories | append . -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow">Archives photographiques</p>
+    <h1 class="page-hero__title">{{ .Title }}</h1>
+    {{- with .Params.subtitle -}}
+      <p class="page-hero__subtitle">{{ . }}</p>
+    {{- end -}}
+    {{- if .Content -}}
+      <div class="page-hero__intro">{{ .Content }}</div>
+    {{- end -}}
+  </div>
+</section>
+
+<section class="section section--tight-top">
+  <div class="container" data-filter-root>
+    {{- if gt (len $categories) 0 -}}
+      <div class="filter-bar" role="tablist" aria-label="Filtrer les galeries photographiques par catégorie">
+        <button type="button" class="filter-pill is-active" data-filter="all" aria-pressed="true">
+          Toutes les séries <span class="filter-pill__count">{{ len $seriesList }}</span>
+        </button>
+        {{- range $categories -}}
+          <button type="button" class="filter-pill" data-filter="{{ . | urlize }}" aria-pressed="false">
+            {{ . }}
+          </button>
+        {{- end -}}
+      </div>
+    {{- end -}}
+
+    <div class="photo-series-grid photo-series-grid--archive">
+      {{- range $seriesList -}}
+        {{- $series := . -}}
+        {{- $catSlugs := slice -}}
+        {{- range $series.Params.categories -}}
+          {{- $catSlugs = $catSlugs | append (. | urlize) -}}
+        {{- end -}}
+        <article class="series-card" data-filter-item data-category="{{ delimit $catSlugs "," }}">
+          <a class="series-card__link" href="{{ $series.RelPermalink }}">
+            <div class="series-card__media">
+              {{- with $series.Params.cover -}}
+                {{- partial "image.html" (dict "page" $series "src" . "alt" (printf "%s — photographie de couverture" $series.Title) "class" "series-card__img" "sizes" "(max-width: 900px) 100vw, 50vw") -}}
+              {{- end -}}
+              {{- with $series.Params.photos -}}
+                <span class="series-card__count mono-meta">{{ len . }} planches</span>
+              {{- end -}}
+            </div>
+            <div class="series-card__body">
+              <div class="series-card__top">
+                <h2 class="series-card__title">{{ $series.Title }}</h2>
+                {{- with $series.Params.year }}<span class="mono-meta">{{ . }}</span>{{ end -}}
+              </div>
+              {{- with $series.RawSummary -}}
+                <p class="series-card__summary">{{ . }}</p>
+              {{- end -}}
+              <div class="series-card__footer mono-meta">
+                <span>
+                  {{- with $series.Params.location }}{{ . }}{{ end -}}
+                  {{- with $series.Params.camera }} · {{ . }}{{ end -}}
+                </span>
+                {{- with $series.Params.categories -}}
+                  <span class="text-accent">{{ delimit . " / " }}</span>
+                {{- end -}}
+              </div>
+            </div>
+          </a>
+        </article>
+      {{- end -}}
+    </div>
+  </div>
+</section>
+{{ end }}

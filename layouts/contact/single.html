@@ -1,0 +1,111 @@
+{{ define "main" }}
+{{- $contact := site.Params.contact -}}
+{{- $email := site.Params.email | default "bonjour@example.com" -}}
+{{- $formAction := $contact.formAction | default "" -}}
+
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow">Demandes &amp; Visionnages</p>
+    <h1 class="page-hero__title">{{ .Title }}</h1>
+    {{- with .Params.subtitle -}}
+      <p class="page-hero__subtitle">{{ . }}</p>
+    {{- end -}}
+  </div>
+</section>
+
+<section class="section section--tight-top">
+  <div class="container contact-grid">
+    <div class="contact-info">
+      <div class="prose">
+        {{ .Content }}
+      </div>
+
+      <dl class="contact-details">
+        <div class="contact-details__item">
+          <dt class="mono-meta">Courriel direct</dt>
+          <dd><a class="contact-details__email" href="mailto:{{ $email }}">{{ $email }}</a></dd>
+        </div>
+
+        {{- with site.Params.location -}}
+        <div class="contact-details__item">
+          <dt class="mono-meta">Basé à</dt>
+          <dd>{{ . }}</dd>
+        </div>
+        {{- end -}}
+
+        {{- with $contact.representation -}}
+        <div class="contact-details__item">
+          <dt class="mono-meta">Représentation</dt>
+          <dd>{{ . }}</dd>
+        </div>
+        {{- end -}}
+
+        {{- with $contact.responseTime -}}
+        <div class="contact-details__item">
+          <dt class="mono-meta">Délai de réponse</dt>
+          <dd>{{ . }}</dd>
+        </div>
+        {{- end -}}
+      </dl>
+
+      <div class="contact-socials">
+        <span class="mono-meta">Réseaux</span>
+        <ul class="contact-socials__list">
+          {{- with site.Params.social.vimeo }}<li><a href="{{ . }}" target="_blank" rel="noopener noreferrer">Vimeo &nearr;</a></li>{{ end -}}
+          {{- with site.Params.social.instagram }}<li><a href="{{ . }}" target="_blank" rel="noopener noreferrer">Instagram &nearr;</a></li>{{ end -}}
+          {{- with site.Params.social.letterboxd }}<li><a href="{{ . }}" target="_blank" rel="noopener noreferrer">Letterboxd &nearr;</a></li>{{ end -}}
+          {{- with site.Params.social.youtube }}<li><a href="{{ . }}" target="_blank" rel="noopener noreferrer">YouTube &nearr;</a></li>{{ end -}}
+          {{- with site.Params.social.imdb }}<li><a href="{{ . }}" target="_blank" rel="noopener noreferrer">IMDb &nearr;</a></li>{{ end -}}
+        </ul>
+      </div>
+    </div>
+
+    <div class="contact-form-panel">
+      <form
+        class="contact-form"
+        id="contact-form"
+        {{- if $formAction }} action="{{ $formAction }}" method="POST"{{ else }} data-mailto="{{ $email }}"{{ end }}
+        novalidate>
+
+        {{- /* Protection anti-spam honeypot */ -}}
+        <input type="text" name="_gotcha" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <div class="form-field">
+          <label for="contact-name" class="form-label mono-meta">Nom</label>
+          <input id="contact-name" name="name" type="text" class="form-input" placeholder="Votre nom ou maison de production" required autocomplete="name">
+        </div>
+
+        <div class="form-field">
+          <label for="contact-email" class="form-label mono-meta">Courriel</label>
+          <input id="contact-email" name="email" type="email" class="form-input" placeholder="vous@studio.com" required autocomplete="email">
+        </div>
+
+        <div class="form-field">
+          <label for="contact-subject" class="form-label mono-meta">Objet de la demande</label>
+          <select id="contact-subject" name="inquiry_type" class="form-input form-select">
+            <option value="Réalisation / Commande cinéma">Réalisation / Commande cinéma</option>
+            <option value="Photographie éditoriale / Commande">Photographie éditoriale / Commande</option>
+            <option value="Demande de lien de visionnage (Festival)">Demande de lien de visionnage (Festival)</option>
+            <option value="Acquisition de tirage / Exposition">Acquisition de tirage / Exposition</option>
+            <option value="Demande générale">Demande générale</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="contact-message" class="form-label mono-meta">Message</label>
+          <textarea id="contact-message" name="message" rows="6" class="form-input form-textarea" placeholder="Présentez brièvement votre projet, votre calendrier ou votre demande de visionnage..." required></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn--primary">Envoyer la demande</button>
+          {{- if not $formAction -}}
+            <span class="form-hint mono-meta">Ouvre votre messagerie (ou configurez Formspree dans hugo.toml)</span>
+          {{- end -}}
+        </div>
+
+        <p class="form-status" id="contact-status" role="status" aria-live="polite" hidden></p>
+      </form>
+    </div>
+  </div>
+</section>
+{{ end }}
