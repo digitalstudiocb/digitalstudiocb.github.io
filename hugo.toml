@@ -58,8 +58,8 @@ enableRobotsTXT = true
   brand = "Christian Bacon"
   logoMark = "images/logo-mark.png"
   logoFull = "images/logo-full.png"
-  tagline = "Digital Studio CB · Photographie & Cinéma"
-  description = "Courts métrages de fiction, essais visuels et photographie de studio clair-obscur par Christian Bacon (Digital Studio CB)."
+  tagline = "Direction photo · Cinéaste · Photographe"
+  description = "Courts métrages de fiction, essais visuels et photographie de studio principalement de type clair-obscur par Christian Bacon."
   location = "Québec / Canada"
   availability = "Disponible pour commandes studio, portraits éditoriaux et courts métrages"
   email = "digitalstudiocb@gmail.com"
@@ -101,8 +101,8 @@ enableRobotsTXT = true
     representation = "Indépendant. Demandes studio, éditoriales et liens de visionnage festivals bienvenus."
 
   [params.social]
-    vimeo = "https://vimeo.com/"
-    instagram = "https://instagram.com/"
-    letterboxd = "https://letterboxd.com/"
+    vimeo = "https://vimeo.com/digitalstudiocb"
+    instagram = "https://instagram.com/digitalstudiocb"
+    letterboxd = "https://letterboxd.com/digitalstudiocb"
     imdb = ""
-    youtube = ""
+    youtube = "https://youtube.com/@digitalstudiocb"
