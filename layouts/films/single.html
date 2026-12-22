@@ -128,11 +128,17 @@
       {{ .Content }}
     </div>
 
-    {{- with .Params.credits -}}
+    {{- if or .Params.credits .Params.year -}}
     <aside class="credits-panel">
       <h2 class="sub-heading">Générique</h2>
       <dl class="credits-list">
-        {{- range . -}}
+        {{- with .Params.year -}}
+          <div class="credits-list__row">
+            <dt class="mono-meta">Année</dt>
+            <dd>{{ . }}</dd>
+          </div>
+        {{- end -}}
+        {{- range .Params.credits -}}
           <div class="credits-list__row">
             <dt class="mono-meta">{{ .role }}</dt>
             <dd>{{ .name }}</dd>
