@@ -52,10 +52,13 @@
           {{- with ($photo.lighting | default $photo.profile | default $photo.stock) }}{{ $tileMetaParts = $tileMetaParts | append . }}{{ end -}}
           {{- $tileMeta := delimit $tileMetaParts " · " -}}
           {{- $aspectClass := "" -}}
+          {{- $imgSizes := "(max-width: 960px) 100vw, 50vw" -}}
           {{- if eq $photo.aspect "wide" -}}
             {{- $aspectClass = " gallery-tile--wide" -}}
+            {{- $imgSizes = "(max-width: 960px) 100vw, 95vw" -}}
           {{- else if eq $photo.aspect "portrait" -}}
             {{- $aspectClass = " gallery-tile--portrait" -}}
+            {{- $imgSizes = "(max-width: 960px) 100vw, 34vw" -}}
           {{- end -}}
 
           <figure class="gallery-tile{{ $aspectClass }}">
@@ -68,7 +71,7 @@
               data-caption="{{ $caption }}"
               data-exif="{{ $exif }}"
               aria-label="Afficher {{ $title }} en plein écran">
-              {{- partial "image.html" (dict "page" $page "src" $photo.src "alt" (cond (ne $caption "") $caption $title) "class" "gallery-tile__img" "sizes" "(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw") -}}
+              {{- partial "image.html" (dict "page" $page "src" $photo.src "alt" (cond (ne $caption "") $caption $title) "class" "gallery-tile__img" "sizes" $imgSizes) -}}
               <span class="gallery-tile__hover" aria-hidden="true">
                 <span class="gallery-tile__plate mono-meta">{{ printf "%02d" (add $idx 1) }}</span>
                 <span class="gallery-tile__expand">Agrandir</span>

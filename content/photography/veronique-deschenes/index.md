@@ -22,7 +22,7 @@ photos:
     lens: "EF 70-200mm f/2.8L IS II (80mm)"
     settings: "f/3.2 · 1/200 s · ISO 640"
     lighting: "Lumière naturelle de fin de journée"
-    aspect: "wide"
+    aspect: "landscape"
   - src: "02.jpg"
     title: "Feuillage désaturé"
     caption: "Portrait encadré par la végétation aux tons désaturés mettant en relief la robe carmin et le regard."
