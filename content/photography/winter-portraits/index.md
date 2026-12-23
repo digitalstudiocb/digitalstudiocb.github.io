@@ -2,8 +2,11 @@
 title: "Portraits d'hiver"
 slug: "portraits-d-hiver"
 date: 2025-07-04
-draft: false
-featured: true
+draft: true
+build:
+  list: never
+  render: never
+featured: false
 weight: 30
 year: 2025
 location: "Studio Digital Studio CB"

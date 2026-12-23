@@ -2,8 +2,11 @@
 title: "Silence de béton"
 slug: "silence-de-beton"
 date: 2025-11-18
-draft: false
-featured: true
+draft: true
+build:
+  list: never
+  render: never
+featured: false
 weight: 20
 year: 2025
 location: "Montréal & Rotterdam"

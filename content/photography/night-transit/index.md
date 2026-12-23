@@ -2,8 +2,11 @@
 title: "Transit de nuit"
 slug: "transit-de-nuit"
 date: 2026-02-10
-draft: false
-featured: true
+draft: true
+build:
+  list: never
+  render: never
+featured: false
 weight: 10
 year: 2026
 location: "Montréal & New York"
