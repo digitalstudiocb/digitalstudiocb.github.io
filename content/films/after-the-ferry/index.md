@@ -2,8 +2,11 @@
 title: "Après le traversier"
 slug: "apres-le-traversier"
 date: 2025-04-19
-draft: false
-featured: true
+draft: true
+build:
+  list: never
+  render: never
+featured: false
 weight: 30
 year: 2025
 runtime: "14:10"

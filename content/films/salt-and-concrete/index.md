@@ -2,8 +2,11 @@
 title: "Sel et béton"
 slug: "sel-et-beton"
 date: 2025-10-08
-draft: false
-featured: true
+draft: true
+build:
+  list: never
+  render: never
+featured: false
 weight: 20
 year: 2025
 runtime: "07:45"

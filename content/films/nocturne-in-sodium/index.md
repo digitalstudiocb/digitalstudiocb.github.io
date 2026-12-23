@@ -2,8 +2,11 @@
 title: "Nocturne au sodium"
 slug: "nocturne-au-sodium"
 date: 2026-03-14
-draft: false
-featured: true
+draft: true
+build:
+  list: never
+  render: never
+featured: false
 weight: 10
 year: 2026
 runtime: "11:24"
