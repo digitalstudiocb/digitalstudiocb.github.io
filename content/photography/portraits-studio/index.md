@@ -106,5 +106,3 @@ photos:
     profile: "Couleur studio"
     aspect: "portrait"
 ---
-
-Sélection de quinze portraits réalisés en studio par **Christian Bacon (Digital Studio CB)** : un parcours entre clair-obscur dramatique, noir et blanc cinématographique et palettes chromatiques assumées.

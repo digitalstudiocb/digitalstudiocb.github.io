@@ -73,6 +73,4 @@ photos:
     aspect: "landscape"
 ---
 
-Séance photo éditoriale réalisée en extérieur avec **Véronique Deschênes** en août 2018 au Canon EOS 5D Mark II et téléobjectif 70-200mm f/2.8L.
-
 Voir aussi la capsule coulisses associée dans la section Films : [Séance photo Véronique Deschênes (BTS)](/films/seance-photo-veronique-deschenes/).
