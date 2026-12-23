@@ -1,0 +1,78 @@
+---
+title: "Véronique Deschênes"
+slug: "veronique-deschenes"
+date: 2018-08-21
+draft: false
+featured: true
+weight: 2
+year: 2018
+location: "Extérieur · Québec"
+categories: ["Portrait", "Éditorial", "Clair-obscur"]
+camera: "Canon EOS 5D Mark II · EF 70-200mm f/2.8L IS II"
+lighting: "Lumière naturelle de fin de journée"
+profile: "Clair-obscur & Éditorial"
+cover: "cover.jpg"
+summary: "Séance éditoriale en extérieur avec Véronique Deschênes : robe carmin, végétation sombre, architecture vitrée et lumière rasante de fin d'après-midi."
+
+photos:
+  - src: "01.jpg"
+    title: "Clair-obscur sur le rocher"
+    caption: "Portrait plein pied dans la pénombre végétale, contraste franc entre la robe rouge et les feuillages sombres."
+    camera: "Canon EOS 5D Mark II"
+    lens: "EF 70-200mm f/2.8L IS II (80mm)"
+    settings: "f/3.2 · 1/200 s · ISO 640"
+    lighting: "Lumière naturelle de fin de journée"
+    aspect: "wide"
+  - src: "02.jpg"
+    title: "Feuillage désaturé"
+    caption: "Portrait encadré par la végétation aux tons désaturés mettant en relief la robe carmin et le regard."
+    camera: "Canon EOS 5D Mark II"
+    lens: "EF 70-200mm f/2.8L IS II (105mm)"
+    settings: "f/3.2 · 1/200 s · ISO 1600"
+    lighting: "Lumière diffuse sous couvert végétal"
+    aspect: "landscape"
+  - src: "03.jpg"
+    title: "Regard baissé"
+    caption: "Gros plan intimiste à 145mm, faible profondeur de champ et douceur des reflets rosés."
+    camera: "Canon EOS 5D Mark II"
+    lens: "EF 70-200mm f/2.8L IS II (145mm)"
+    settings: "f/3.2 · 1/200 s · ISO 1600"
+    lighting: "Lumière naturelle diffuse"
+    aspect: "landscape"
+  - src: "04.jpg"
+    title: "Verrière & perspective"
+    caption: "Composition architecturale le long d'une façade vitrée aux reflets émeraude et bleu-vert."
+    camera: "Canon EOS 5D Mark II"
+    lens: "EF 70-200mm f/2.8L IS II (70mm)"
+    settings: "f/3.2 · 1/640 s · ISO 500"
+    lighting: "Lumière naturelle latérale"
+    aspect: "landscape"
+  - src: "05.jpg"
+    title: "Sous les rhododendrons"
+    caption: "Portrait au cœur du feuillage profond, jeux de verts froids et contraste chaleureux de la robe."
+    camera: "Canon EOS 5D Mark II"
+    lens: "EF 70-200mm f/2.8L IS II (70mm)"
+    settings: "f/3.2 · 1/200 s · ISO 1600"
+    lighting: "Lumière naturelle filtrée"
+    aspect: "landscape"
+  - src: "06.jpg"
+    title: "Allée de fin d'été"
+    caption: "Portrait posé sur un banc de parc en fin d'après-midi, bokeh doux à f/2.8."
+    camera: "Canon EOS 5D Mark II"
+    lens: "EF 70-200mm f/2.8L IS II (88mm)"
+    settings: "f/2.8 · 1/100 s · ISO 1600"
+    lighting: "Lumière naturelle ambiante"
+    aspect: "landscape"
+  - src: "07.jpg"
+    title: "Lisière fleurie"
+    caption: "Portrait serré à 165mm dans un premier plan d'hydrangées floutées."
+    camera: "Canon EOS 5D Mark II"
+    lens: "EF 70-200mm f/2.8L IS II (165mm)"
+    settings: "f/2.8 · 1/320 s · ISO 640"
+    lighting: "Lumière douce de fin de journée"
+    aspect: "landscape"
+---
+
+Séance photo éditoriale réalisée en extérieur avec **Véronique Deschênes** en août 2018 au Canon EOS 5D Mark II et téléobjectif 70-200mm f/2.8L.
+
+Voir aussi la capsule coulisses associée dans la section Films : [Séance photo Véronique Deschênes (BTS)](/films/seance-photo-veronique-deschenes/).

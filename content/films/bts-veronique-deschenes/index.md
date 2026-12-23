@@ -28,3 +28,5 @@ credits:
 ---
 
 Capsule vidéo de 30 secondes captée dans les coulisses de la séance photo avec **Véronique Deschênes**, mêlant atmosphère de tournage, jeux de reflets et direction artistique.
+
+Découvrir la série photographique complète : [Galerie Véronique Deschênes](/photographie/veronique-deschenes/).
