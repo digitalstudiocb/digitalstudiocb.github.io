@@ -61,6 +61,7 @@ enableRobotsTXT = true
 [params]
   brand = "Digital Studio Christian Bacon"
   handle = "@digital_studio_cb"
+  logoHeader = "images/logo-header.png"
   logoMark = "images/logo-mark.png"
   logoFull = "images/logo-full.png"
   ogImage = "images/05-carton-ouverture-bande-demo-dscb.jpg"

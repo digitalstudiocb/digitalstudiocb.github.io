@@ -314,6 +314,13 @@ button {
   object-fit: contain;
 }
 
+.site-brand__header-logo {
+  height: 56px;
+  width: auto;
+  max-width: min(380px, 68vw);
+  object-fit: contain;
+}
+
 .site-brand__stack {
   display: flex;
   flex-direction: column;
@@ -2289,6 +2296,11 @@ button {
     gap: 20px;
   }
 
+  .site-brand__header-logo {
+    height: 40px;
+    max-width: min(260px, 72vw);
+  }
+
   .site-brand__sub {
     display: none;
   }
@@ -2328,6 +2340,11 @@ button {
 
   .nav-toggle {
     display: inline-flex;
+  }
+
+  .site-brand__header-logo {
+    height: 40px;
+    max-width: min(260px, 72vw);
   }
 
   .site-brand__sub {

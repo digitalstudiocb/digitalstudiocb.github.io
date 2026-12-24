@@ -1,11 +1,29 @@
+{{- $logoHeader := false -}}
+{{- with site.Params.logoHeader -}}
+  {{- $logoHeader = resources.Get . -}}
+{{- end -}}
 {{- $logoMark := false -}}
 {{- with site.Params.logoMark -}}
   {{- $logoMark = resources.Get . -}}
 {{- end -}}
 <header class="site-header" id="site-header">
   <div class="container site-header__inner">
-    <a class="site-brand" href="{{ "/" | relURL }}" aria-label="{{ site.Title }} | Accueil">
-      {{- if $logoMark -}}
+    <a class="site-brand" href="{{ "/" | relURL }}" aria-label="{{ site.Params.brand | default site.Title }} | Accueil">
+      {{- if $logoHeader -}}
+        {{- $hdrWebp := $logoHeader.Resize "x112 webp q95" -}}
+        {{- $hdrPng := $logoHeader.Resize "x112 png" -}}
+        <picture class="site-brand__picture">
+          <source type="image/webp" srcset="{{ $hdrWebp.RelPermalink }}">
+          <img
+            src="{{ $hdrPng.RelPermalink }}"
+            width="{{ $hdrPng.Width }}"
+            height="{{ $hdrPng.Height }}"
+            alt="{{ site.Params.brand | default site.Title }}"
+            class="site-brand__header-logo"
+            loading="eager"
+            decoding="async">
+        </picture>
+      {{- else if $logoMark -}}
         {{- $markWebp := $logoMark.Resize "x96 webp q95" -}}
         {{- $markPng := $logoMark.Resize "x96 png" -}}
         <picture class="site-brand__picture">
@@ -19,15 +37,16 @@
             loading="eager"
             decoding="async">
         </picture>
+        <span class="site-brand__stack">
+          <span class="site-brand__wordmark">{{ site.Params.brand | default site.Title }}</span>
+          {{- with site.Params.tagline -}}
+            <span class="site-brand__sub">{{ . }}</span>
+          {{- end -}}
+        </span>
       {{- else -}}
         <span class="site-brand__mark" aria-hidden="true"></span>
-      {{- end -}}
-      <span class="site-brand__stack">
         <span class="site-brand__wordmark">{{ site.Params.brand | default site.Title }}</span>
-        {{- with site.Params.tagline -}}
-          <span class="site-brand__sub">{{ . }}</span>
-        {{- end -}}
-      </span>
+      {{- end -}}
     </a>
 
     <nav class="site-nav" aria-label="Navigation principale">
