@@ -65,6 +65,12 @@
           {{- with site.Params.social.imdb }}<li><a href="{{ . }}" target="_blank" rel="noopener noreferrer">IMDb &nearr;</a></li>{{ end -}}
         </ul>
       </div>
+
+      {{- with site.Params.contactCard -}}
+        <figure class="brand-card-showcase">
+          {{- partial "image.html" (dict "page" $ "src" . "alt" "Carte de visite Digital Studio Christian Bacon" "class" "brand-card-showcase__img" "sizes" "(max-width: 960px) 100vw, 480px" "loading" "lazy") -}}
+        </figure>
+      {{- end -}}
     </div>
 
     <div class="contact-form-panel">

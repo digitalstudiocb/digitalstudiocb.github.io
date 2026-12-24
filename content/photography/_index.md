@@ -1,4 +1,5 @@
 ---
 title: "Photographie"
-subtitle: "Séries de studio clair-obscur, portraits éditoriaux et études d'architecture. Développées sous RawTherapee (profils Digital Studio CB) et présentées en haute définition plein écran."
+cover: "images/15-banniere-portrait-16x9-dscb.png"
+subtitle: "Séries de studio clair-obscur, portraits éditoriaux et études d'architecture. Présentées en haute définition plein écran."
 ---

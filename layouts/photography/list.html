@@ -19,6 +19,11 @@
     {{- if .Content -}}
       <div class="page-hero__intro">{{ .Content }}</div>
     {{- end -}}
+    {{- with .Params.cover -}}
+      <figure class="section-banner">
+        {{- partial "image.html" (dict "page" $ "src" . "alt" "Digital Studio Christian Bacon : Portrait, lumière et émotion" "class" "section-banner__img" "sizes" "(max-width: 960px) 100vw, 1220px" "loading" "eager" "fetchpriority" "high") -}}
+      </figure>
+    {{- end -}}
   </div>
 </section>
 

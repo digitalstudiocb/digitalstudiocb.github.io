@@ -59,6 +59,8 @@ enableRobotsTXT = true
   handle = "@digital_studio_cb"
   logoMark = "images/logo-mark.png"
   logoFull = "images/logo-full.png"
+  ogImage = "images/05-carton-ouverture-bande-demo-dscb.png"
+  contactCard = "images/04-verso-carte-de-visite-dscb.png"
   tagline = "Directeur photo · Éclairagiste · Cinéaste · Photographe"
   description = "Digital Studio Christian Bacon : direction photo, éclairage, courts métrages et photographie de studio en clair-obscur."
   location = "Québec / Canada"
@@ -76,9 +78,10 @@ enableRobotsTXT = true
     subheadline = "Courts métrages narratifs et photographie de studio clair-obscur : hautes lumières maîtrisées, noirs profonds et présence humaine."
     ctaLabel = "Voir la bande démo"
     runtime = "01:48"
-    poster = "images/reel-poster.jpg"
-    # Vidéo d'ambiance muette en boucle derrière le bandeau d'accueil (chemin dans static/ ou URL CDN)
-    ambientVideo = "videos/reel-ambient.mp4"
+    poster = "images/hero-cinema-stage.jpg"
+    modalPoster = "images/05-carton-ouverture-bande-demo-dscb.png"
+    # Vidéo d'ambiance muette en boucle derrière le bandeau d'accueil (laissez vide pour afficher le visuel plateau)
+    ambientVideo = ""
 
     [params.reel.player]
       type = "mp4"

@@ -3,7 +3,7 @@
 {{- $reelPlayer := $reel.player -}}
 {{- $reelType := lower ($reelPlayer.type | default "mp4") -}}
 {{- $reelPosterURL := "" -}}
-{{- with $reel.poster -}}
+{{- with ($reel.modalPoster | default $reel.poster) -}}
   {{- $reelPosterURL = partial "image-url.html" (dict "page" $ "src" . "maxWidth" 2200) -}}
 {{- end -}}
 {{- $ambientURL := "" -}}
