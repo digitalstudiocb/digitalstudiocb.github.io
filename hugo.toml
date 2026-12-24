@@ -38,6 +38,10 @@ enableRobotsTXT = true
     url = "/"
     weight = 10
   [[menu.main]]
+    name = "Bande démo"
+    url = "/bande-demo/"
+    weight = 15
+  [[menu.main]]
     name = "Films"
     url = "/films/"
     weight = 20

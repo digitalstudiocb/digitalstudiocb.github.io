@@ -360,7 +360,7 @@ button {
 .site-nav__list {
   display: flex;
   align-items: center;
-  gap: 32px;
+  gap: 24px;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -2012,7 +2012,15 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 16px;
   margin-bottom: 14px;
+}
+
+.reel-modal__bar-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
 }
 
 .reel-modal__stage {
@@ -2090,6 +2098,109 @@ button {
   width: 100%;
   height: auto;
   display: block;
+}
+
+/* ==========================================================================
+   Page Bande démo : Spécialités & Chapitres
+   ========================================================================== */
+.specialties-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.specialty-card {
+  padding: 24px 22px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.specialty-card__tag {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+.specialty-card__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.15rem;
+  letter-spacing: 0.03em;
+  color: var(--text);
+}
+
+.specialty-card__desc {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.chapters-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--border);
+}
+
+.chapter-row {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1.5fr) minmax(0, 0.9fr) auto;
+  gap: 16px 24px;
+  align-items: baseline;
+  padding-block: 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.chapter-row__tc {
+  color: var(--text);
+}
+
+.chapter-row__title {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.15rem;
+  letter-spacing: 0.03em;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.chapter-row__notes {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.chapter-row__role {
+  font-size: 0.7rem;
+}
+
+@media (max-width: 1080px) {
+  .specialties-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 820px) {
+  .chapter-row {
+    grid-template-columns: 70px minmax(0, 1fr);
+  }
+
+  .chapter-row__role,
+  .chapter-row__action {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 600px) {
+  .specialties-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .site-footer__logo {

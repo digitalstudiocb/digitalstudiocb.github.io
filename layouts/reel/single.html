@@ -1,0 +1,171 @@
+{{ define "main" }}
+{{- $reel := site.Params.reel -}}
+{{- $player := $reel.player -}}
+{{- $poster := $reel.modalPoster | default $reel.poster -}}
+
+{{- $videoLink := "" -}}
+{{- $videoLabel := "Voir la vidéo" -}}
+{{- with $player -}}
+  {{- $pType := lower (.type | default "") -}}
+  {{- if and (eq $pType "vimeo") .id -}}
+    {{- if .hash -}}
+      {{- $videoLink = printf "https://vimeo.com/%s/%s" .id .hash -}}
+    {{- else -}}
+      {{- $videoLink = printf "https://vimeo.com/%s" .id -}}
+    {{- end -}}
+    {{- $videoLabel = "Voir sur Vimeo" -}}
+  {{- else if and (eq $pType "youtube") .id -}}
+    {{- $videoLink = printf "https://youtu.be/%s" .id -}}
+    {{- $videoLabel = "Voir sur YouTube" -}}
+  {{- else if and (eq $pType "external") .url -}}
+    {{- $videoLink = .url -}}
+    {{- $videoLabel = .label | default "Lecteur externe" -}}
+  {{- else if and (eq $pType "mp4") .src -}}
+    {{- $videoLink = partial "resolve-url.html" .src -}}
+    {{- $videoLabel = "Fichier MP4" -}}
+  {{- end -}}
+{{- end -}}
+
+<article class="reel-page">
+  <div class="film-theater">
+    <div class="container container--wide">
+      <nav class="breadcrumb mono-meta" aria-label="Fil d'Ariane">
+        <a href="{{ "/" | relURL }}">&larr; Retour à l'accueil</a>
+        <span>{{ $reel.eyebrow | default "Bande démo" }}</span>
+      </nav>
+
+      <div id="reel-page-stage">
+        {{- partial "video-player.html" (dict
+          "page" .
+          "player" $player
+          "poster" $poster
+          "title" .Title
+          "aspect" (.Params.aspect_ratio | default "16:9")
+        ) -}}
+      </div>
+    </div>
+  </div>
+
+  <header class="container film-detail__header">
+    <div class="film-detail__headline">
+      <p class="eyebrow">{{ $reel.eyebrow | default "Bande démo" }}</p>
+      <h1 class="film-detail__title">{{ .Title }}</h1>
+      {{- with .Params.subtitle -}}
+        <p class="film-detail__logline">{{ . }}</p>
+      {{- end -}}
+    </div>
+
+    <dl class="specs-strip">
+      {{- with ($reel.runtime | default .Params.runtime) -}}
+        <div class="specs-strip__item">
+          <dt class="mono-meta">Durée</dt>
+          <dd>{{ . }}</dd>
+        </div>
+      {{- end -}}
+      {{- with .Params.role -}}
+        <div class="specs-strip__item">
+          <dt class="mono-meta">Direction</dt>
+          <dd>{{ . }}</dd>
+        </div>
+      {{- end -}}
+      {{- with .Params.format -}}
+        <div class="specs-strip__item">
+          <dt class="mono-meta">Format</dt>
+          <dd>{{ . }}</dd>
+        </div>
+      {{- end -}}
+      {{- if $videoLink -}}
+        <div class="specs-strip__item">
+          <dt class="mono-meta">Vidéo</dt>
+          <dd>
+            <a class="specs-strip__link" href="{{ $videoLink }}" target="_blank" rel="noopener noreferrer">
+              {{ $videoLabel }} <span aria-hidden="true">&#8599;</span>
+            </a>
+          </dd>
+        </div>
+      {{- end -}}
+    </dl>
+  </header>
+
+  {{- with .Params.specialties -}}
+  <section class="section reel-specialties">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Savoir-faire</p>
+          <h2 class="section-title">Domaines d'intervention</h2>
+        </div>
+      </div>
+
+      <div class="specialties-grid">
+        {{- range . -}}
+          <article class="specialty-card">
+            <span class="specialty-card__tag mono-meta">{{ .tag }}</span>
+            <h3 class="specialty-card__title">{{ .title }}</h3>
+            <p class="specialty-card__desc">{{ .description }}</p>
+          </article>
+        {{- end -}}
+      </div>
+    </div>
+  </section>
+  {{- end -}}
+
+  {{- with .Params.chapters -}}
+  <section class="section section--tinted reel-chapters">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Découpage</p>
+          <h2 class="section-title">Chapitres &amp; Extraits</h2>
+        </div>
+        <span class="mono-meta">Projets présentés dans la bande démo</span>
+      </div>
+
+      <ol class="chapters-list">
+        {{- range . -}}
+          <li class="chapter-row">
+            <span class="chapter-row__tc mono-meta">{{ .timecode }}</span>
+            <div class="chapter-row__main">
+              <strong class="chapter-row__title">{{ .project }}</strong>
+              {{- with .notes -}}
+                <p class="chapter-row__notes">{{ . }}</p>
+              {{- end -}}
+            </div>
+            <span class="chapter-row__role mono-meta">{{ .role }}</span>
+            <div class="chapter-row__action">
+              {{- with .url -}}
+                <a class="section-link" href="{{ . | relURL }}">Voir le projet &rarr;</a>
+              {{- end -}}
+            </div>
+          </li>
+        {{- end -}}
+      </ol>
+    </div>
+  </section>
+  {{- end -}}
+
+  {{- if .Content -}}
+  <section class="section">
+    <div class="container container--narrow">
+      <div class="prose prose--large">
+        {{ .Content }}
+      </div>
+    </div>
+  </section>
+  {{- end -}}
+
+  <section class="section statement-band">
+    <div class="container statement-band__inner">
+      <div class="statement-band__copy">
+        <p class="eyebrow">Collaborations</p>
+        <p class="statement-band__quote">Un projet de fiction, de publicité, de série ou de séance studio clair-obscur ? Discutons de la direction photo et de l'éclairage.</p>
+      </div>
+      <div class="statement-band__cta">
+        <a class="btn btn--primary" href="{{ "/contact/" | relURL }}">Prendre contact</a>
+        <a class="btn btn--ghost" href="{{ "/films/" | relURL }}">Films &amp; Séries</a>
+        <a class="btn btn--ghost" href="{{ "/photographie/" | relURL }}">Photographie</a>
+      </div>
+    </div>
+  </section>
+</article>
+{{ end }}
