@@ -1,21 +1,21 @@
-{{- $logoFull := false -}}
-{{- with site.Params.logoFull -}}
-  {{- $logoFull = resources.Get . -}}
+{{- $logoFooter := false -}}
+{{- with (site.Params.logoHeader | default site.Params.logoFull) -}}
+  {{- $logoFooter = resources.Get . -}}
 {{- end -}}
 <footer class="site-footer">
   <div class="container site-footer__inner">
     <div class="site-footer__brand">
       <a href="{{ "/" | relURL }}" class="site-footer__brand-link" aria-label="{{ site.Title }} | Accueil">
-        {{- if $logoFull -}}
-          {{- $fullWebp := $logoFull.Resize "480x webp q95" -}}
-          {{- $fullPng := $logoFull.Resize "480x png" -}}
+        {{- if $logoFooter -}}
+          {{- $footerWebp := $logoFooter.Resize "760x webp q95" -}}
+          {{- $footerPng := $logoFooter.Resize "760x png" -}}
           <picture>
-            <source type="image/webp" srcset="{{ $fullWebp.RelPermalink }}">
+            <source type="image/webp" srcset="{{ $footerWebp.RelPermalink }}">
             <img
-              src="{{ $fullPng.RelPermalink }}"
-              width="{{ $fullPng.Width }}"
-              height="{{ $fullPng.Height }}"
-              alt="{{ site.Title }}"
+              src="{{ $footerPng.RelPermalink }}"
+              width="{{ $footerPng.Width }}"
+              height="{{ $footerPng.Height }}"
+              alt="{{ site.Params.brand | default site.Title }}"
               class="site-footer__logo"
               loading="lazy"
               decoding="async">
@@ -27,9 +27,6 @@
           </span>
         {{- end -}}
       </a>
-      {{- with site.Params.tagline -}}
-        <p class="site-footer__tagline">{{ . }}</p>
-      {{- end -}}
       {{- with site.Params.availability -}}
         <p class="site-footer__status">
           <span class="status-dot" aria-hidden="true"></span>

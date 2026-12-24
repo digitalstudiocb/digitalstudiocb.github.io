@@ -2211,9 +2211,10 @@ button {
 }
 
 .site-footer__logo {
-  height: 132px;
-  width: auto;
-  max-width: 240px;
+  display: block;
+  height: auto;
+  width: min(380px, 100%);
+  margin-bottom: 18px;
   object-fit: contain;
 }
 
