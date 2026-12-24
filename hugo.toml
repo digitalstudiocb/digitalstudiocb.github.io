@@ -55,7 +55,7 @@ enableRobotsTXT = true
     weight = 50
 
 [params]
-  brand = "Christian Bacon"
+  brand = "Digital Studio Christian Bacon"
   handle = "@digital_studio_cb"
   logoMark = "images/logo-mark.png"
   logoFull = "images/logo-full.png"
