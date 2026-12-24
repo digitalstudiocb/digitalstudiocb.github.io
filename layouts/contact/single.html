@@ -26,6 +26,13 @@
           <dd><a class="contact-details__email" href="mailto:{{ $email }}">{{ $email }}</a></dd>
         </div>
 
+        {{- with site.Params.phone -}}
+        <div class="contact-details__item">
+          <dt class="mono-meta">Téléphone</dt>
+          <dd><a class="contact-details__email" href="tel:{{ site.Params.phoneHref | default . }}">{{ . }}</a></dd>
+        </div>
+        {{- end -}}
+
         {{- with site.Params.location -}}
         <div class="contact-details__item">
           <dt class="mono-meta">Basé à</dt>

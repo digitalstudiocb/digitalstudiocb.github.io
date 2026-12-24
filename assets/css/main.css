@@ -3,20 +3,20 @@
    ========================================================================== */
 
 :root {
-  --bg: #09090b;
-  --bg-tinted: #0d0d11;
-  --bg-elevated: #121217;
-  --bg-panel: #15151b;
-  --border: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.17);
+  --bg: #141414;
+  --bg-tinted: #181818;
+  --bg-elevated: #1c1c1c;
+  --bg-panel: #202020;
+  --border: rgba(216, 213, 206, 0.14);
+  --border-strong: rgba(216, 213, 206, 0.28);
 
-  --text: #f3f1ec;
-  --text-secondary: #c2beb6;
-  --text-muted: #8b8780;
+  --text: #ffffff;
+  --text-secondary: #d8d5ce;
+  --text-muted: #a39f96;
 
-  --accent: #d4a35a;
-  --accent-hover: #e2b774;
-  --accent-soft: rgba(212, 163, 90, 0.14);
+  --accent: #d8d5ce;
+  --accent-hover: #ffffff;
+  --accent-soft: rgba(216, 213, 206, 0.12);
 
   --font-display: "Cinzel", Georgia, "Times New Roman", serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -109,8 +109,8 @@ button {
   left: 16px;
   z-index: 9999;
   padding: 10px 16px;
-  background: var(--accent);
-  color: #09090b;
+  background: var(--text);
+  color: #141414;
   font-weight: 600;
   border-radius: var(--radius-sm);
   transition: top 0.2s var(--ease);
@@ -237,12 +237,12 @@ button {
 }
 
 .btn--primary {
-  background-color: var(--accent);
-  color: #09090b;
+  background-color: var(--text);
+  color: #141414;
 }
 
 .btn--primary:hover {
-  background-color: var(--accent-hover);
+  background-color: var(--text-secondary);
   transform: translateY(-1px);
 }
 
@@ -253,15 +253,15 @@ button {
 }
 
 .btn--ghost:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-  background-color: rgba(212, 163, 90, 0.06);
+  border-color: var(--text);
+  color: var(--text);
+  background-color: rgba(216, 213, 206, 0.08);
 }
 
 .btn__meta {
-  color: rgba(9, 9, 11, 0.7);
+  color: rgba(20, 20, 20, 0.72);
   padding-left: 8px;
-  border-left: 1px solid rgba(9, 9, 11, 0.25);
+  border-left: 1px solid rgba(20, 20, 20, 0.24);
 }
 
 /* Header & Navigation */
@@ -270,7 +270,7 @@ button {
   top: 0;
   z-index: 100;
   height: var(--header-h);
-  background-color: rgba(9, 9, 11, 0.72);
+  background-color: rgba(20, 20, 20, 0.78);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid transparent;
@@ -278,7 +278,7 @@ button {
 }
 
 .site-header.is-scrolled {
-  background-color: rgba(9, 9, 11, 0.92);
+  background-color: rgba(20, 20, 20, 0.94);
   border-bottom-color: var(--border);
 }
 
@@ -413,7 +413,7 @@ button {
 .mobile-nav {
   position: fixed;
   inset: var(--header-h) 0 0 0;
-  background: rgba(9, 9, 11, 0.98);
+  background: rgba(20, 20, 20, 0.98);
   padding: 40px 28px;
   border-top: 1px solid var(--border);
   z-index: 99;
@@ -482,8 +482,8 @@ button {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse at 70% 35%, rgba(212, 163, 90, 0.12) 0%, rgba(9, 9, 11, 0.25) 45%, rgba(9, 9, 11, 0.88) 100%),
-    linear-gradient(180deg, rgba(9, 9, 11, 0.55) 0%, rgba(9, 9, 11, 0.2) 38%, rgba(9, 9, 11, 0.92) 100%);
+    radial-gradient(ellipse at 70% 35%, rgba(216, 213, 206, 0.1) 0%, rgba(20, 20, 20, 0.32) 45%, rgba(20, 20, 20, 0.9) 100%),
+    linear-gradient(180deg, rgba(20, 20, 20, 0.56) 0%, rgba(20, 20, 20, 0.24) 38%, rgba(20, 20, 20, 0.94) 100%);
 }
 
 .hero-reel__grain {
@@ -707,7 +707,7 @@ button {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  background: linear-gradient(180deg, rgba(9, 9, 11, 0) 45%, rgba(9, 9, 11, 0.76) 100%);
+  background: linear-gradient(180deg, rgba(20, 20, 20, 0) 45%, rgba(20, 20, 20, 0.8) 100%);
   pointer-events: none;
 }
 
@@ -728,23 +728,23 @@ button {
 }
 
 .badge--subtle {
-  background: rgba(9, 9, 11, 0.72);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(20, 20, 20, 0.76);
+  border: 1px solid rgba(216, 213, 206, 0.2);
   color: var(--text-secondary);
   backdrop-filter: blur(6px);
 }
 
 .badge--accent {
-  background: rgba(212, 163, 90, 0.18);
-  border: 1px solid rgba(212, 163, 90, 0.55);
-  color: var(--accent);
+  background: rgba(216, 213, 206, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.48);
+  color: var(--text);
   backdrop-filter: blur(6px);
 }
 
 .film-card__runtime {
   padding: 4px 8px;
   border-radius: 2px;
-  background: rgba(9, 9, 11, 0.78);
+  background: rgba(20, 20, 20, 0.82);
   color: var(--text);
 }
 
@@ -797,7 +797,7 @@ button {
 .film-theater {
   padding-top: clamp(24px, 3vw, 40px);
   padding-bottom: clamp(32px, 4vw, 52px);
-  background: linear-gradient(180deg, #050507 0%, var(--bg) 100%);
+  background: linear-gradient(180deg, #0e0e0e 0%, var(--bg) 100%);
   border-bottom: 1px solid var(--border);
 }
 
@@ -807,11 +807,11 @@ button {
   aspect-ratio: var(--player-aspect, 16 / 9);
   max-height: 78vh;
   margin-inline: auto;
-  background: #040406;
+  background: #0d0d0d;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   overflow: hidden;
-  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.55);
 }
 
 .cinema-player__facade,
@@ -851,7 +851,7 @@ button {
 .cinema-player__scrim {
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle, rgba(9, 9, 11, 0.32) 0%, rgba(9, 9, 11, 0.72) 100%);
+  background: radial-gradient(circle, rgba(20, 20, 20, 0.3) 0%, rgba(20, 20, 20, 0.74) 100%);
 }
 
 .cinema-play-btn {
@@ -862,8 +862,8 @@ button {
   gap: 16px;
   padding: 12px 24px 12px 12px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  background: rgba(9, 9, 11, 0.72);
+  border: 1px solid rgba(216, 213, 206, 0.28);
+  background: rgba(20, 20, 20, 0.76);
   backdrop-filter: blur(10px);
   color: var(--text);
   transition: border-color 0.25s var(--ease), transform 0.25s var(--ease), background-color 0.25s var(--ease);
@@ -873,8 +873,8 @@ button {
   width: 52px;
   height: 52px;
   border-radius: 50%;
-  background: var(--accent);
-  color: #09090b;
+  background: var(--text);
+  color: #141414;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -976,15 +976,15 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  color: var(--accent);
-  border-bottom: 1px solid rgba(212, 163, 90, 0.35);
+  color: var(--text);
+  border-bottom: 1px solid var(--border-strong);
   padding-bottom: 1px;
   transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
 }
 
 .specs-strip__link:hover {
-  color: var(--accent-hover);
-  border-color: var(--accent-hover);
+  color: var(--text-secondary);
+  border-color: var(--text);
 }
 
 .film-laurels {
@@ -1090,8 +1090,8 @@ button {
 }
 
 .episode-card.is-active {
-  border-color: var(--accent);
-  background: linear-gradient(180deg, rgba(212, 163, 90, 0.08) 0%, var(--bg-elevated) 100%);
+  border-color: var(--text);
+  background: linear-gradient(180deg, rgba(216, 213, 206, 0.08) 0%, var(--bg-elevated) 100%);
 }
 
 .episode-card.is-upcoming {
@@ -1276,8 +1276,8 @@ button {
   bottom: 12px;
   padding: 4px 9px;
   border-radius: 2px;
-  background: rgba(9, 9, 11, 0.76);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(20, 20, 20, 0.8);
+  border: 1px solid rgba(216, 213, 206, 0.2);
   color: var(--text);
 }
 
@@ -1606,9 +1606,14 @@ button {
 
 .contact-details__email {
   font-family: var(--font-display);
-  font-size: 1.55rem;
-  color: var(--accent);
-  border-bottom: 1px solid rgba(212, 163, 90, 0.35);
+  font-size: 1.45rem;
+  color: var(--text);
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.contact-details__email:hover {
+  color: var(--text-secondary);
+  border-color: var(--text);
 }
 
 .contact-socials__list {
@@ -1726,8 +1731,13 @@ button {
 }
 
 .prose a {
-  color: var(--accent);
-  border-bottom: 1px solid rgba(212, 163, 90, 0.35);
+  color: var(--text);
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.prose a:hover {
+  color: var(--text-secondary);
+  border-color: var(--text);
 }
 
 .prose blockquote {
@@ -1833,7 +1843,7 @@ button {
 .reel-modal__backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(5, 5, 7, 0.95);
+  background: rgba(14, 14, 14, 0.96);
   backdrop-filter: blur(12px);
 }
 
@@ -2009,7 +2019,7 @@ button {
    ========================================================================== */
 .site-footer {
   border-top: 1px solid var(--border);
-  background: #070709;
+  background: #141414;
   padding-top: 56px;
   padding-bottom: 36px;
 }

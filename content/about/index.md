@@ -2,16 +2,16 @@
 title: "À propos"
 url: "/a-propos/"
 type: "about"
-subtitle: "Digital Studio CB : réalisation de courts métrages et photographie de studio clair-obscur."
+subtitle: "Digital Studio Christian Bacon : directeur photo, éclairagiste, cinéaste et photographe."
 portrait: "portrait.jpg"
 portrait_alt: "Portrait en clair-obscur au studio"
-portrait_caption: "Digital Studio CB · Studio Sony a6700 · 2026"
+portrait_caption: "Digital Studio Christian Bacon · 2026"
 
 facts:
   - label: "Studio"
-    value: "Digital Studio CB"
-  - label: "Disciplines"
-    value: "Court métrage & Photographie de studio"
+    value: "Digital Studio Christian Bacon"
+  - label: "Rôles"
+    value: "Directeur photo · Éclairagiste · Cinéaste · Photographe"
   - label: "Signature"
     value: "Clair-obscur cinématographique"
 

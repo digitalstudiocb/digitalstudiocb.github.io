@@ -54,6 +54,9 @@
           {{- with site.Params.email -}}
             <li><a href="mailto:{{ . }}">{{ . }}</a></li>
           {{- end -}}
+          {{- with site.Params.phone -}}
+            <li><a href="tel:{{ site.Params.phoneHref | default . }}">{{ . }}</a></li>
+          {{- end -}}
           {{- with site.Params.social.vimeo -}}
             <li><a href="{{ . }}" target="_blank" rel="noopener noreferrer">Vimeo</a></li>
           {{- end -}}

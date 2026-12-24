@@ -6,7 +6,7 @@
   <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} | {{ site.Params.brand | default site.Title }}{{ end }}</title>
   {{- $desc := .Params.logline | default .RawSummary | default .Description | default site.Params.description -}}
   <meta name="description" content="{{ $desc }}">
-  <meta name="theme-color" content="#09090b">
+  <meta name="theme-color" content="#141414">
   <link rel="icon" type="image/png" sizes="32x32" href="{{ "favicon-32x32.png" | relURL }}">
   <link rel="icon" type="image/png" sizes="192x192" href="{{ "favicon-192x192.png" | relURL }}">
   <link rel="apple-touch-icon" sizes="180x180" href="{{ "apple-touch-icon.png" | relURL }}">

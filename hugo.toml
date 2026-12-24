@@ -56,14 +56,17 @@ enableRobotsTXT = true
 
 [params]
   brand = "Christian Bacon"
+  handle = "@digital_studio_cb"
   logoMark = "images/logo-mark.png"
   logoFull = "images/logo-full.png"
-  tagline = "Direction photo · Cinéaste · Photographe"
-  description = "Courts métrages de fiction, essais visuels et photographie de studio principalement de type clair-obscur par Christian Bacon."
+  tagline = "Directeur photo · Éclairagiste · Cinéaste · Photographe"
+  description = "Digital Studio Christian Bacon : direction photo, éclairage, courts métrages et photographie de studio en clair-obscur."
   location = "Québec / Canada"
-  availability = "Disponible pour commandes studio, portraits éditoriaux et courts métrages"
+  availability = "Disponible pour commandes studio, direction photo et courts métrages"
   email = "digitalstudiocb@gmail.com"
-  copyrightName = "Christian Bacon | Digital Studio CB"
+  phone = "+1 581 305 5664"
+  phoneHref = "+15813055664"
+  copyrightName = "Digital Studio Christian Bacon"
 
   # Configuration de la bande démo (Accueil)
   # Valeurs acceptées pour reel.player.type : "mp4", "vimeo", "youtube", "external"

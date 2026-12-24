@@ -30,7 +30,7 @@
     {{- with $player.hash -}}
       {{- $hashParam = printf "h=%s&" . -}}
     {{- end -}}
-    {{- $embedURL := printf "https://player.vimeo.com/video/%s?%sautoplay=1&dnt=1&title=0&byline=0&portrait=0&color=d4a35a" $player.id $hashParam -}}
+    {{- $embedURL := printf "https://player.vimeo.com/video/%s?%sautoplay=1&dnt=1&title=0&byline=0&portrait=0&color=d8d5ce" $player.id $hashParam -}}
     <div class="cinema-player__facade" data-embed-src="{{ $embedURL }}" data-embed-title="{{ $title }}">
       {{- if $posterPath -}}
         {{- partial "image.html" (dict "page" $page "src" $posterPath "alt" $title "class" "cinema-player__poster" "sizes" "100vw" "loading" "eager" "fetchpriority" "high") -}}

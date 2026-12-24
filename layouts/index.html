@@ -162,7 +162,7 @@
   {{- if eq $reelType "vimeo" -}}
     {{- $h := "" -}}
     {{- with $reelPlayer.hash }}{{ $h = printf "h=%s&" . }}{{ end -}}
-    {{- $modalSrc = printf "https://player.vimeo.com/video/%s?%sautoplay=1&dnt=1&title=0&byline=0&portrait=0&color=d4a35a" $reelPlayer.id $h -}}
+    {{- $modalSrc = printf "https://player.vimeo.com/video/%s?%sautoplay=1&dnt=1&title=0&byline=0&portrait=0&color=d8d5ce" $reelPlayer.id $h -}}
   {{- else if eq $reelType "youtube" -}}
     {{- $modalSrc = printf "https://www.youtube-nocookie.com/embed/%s?autoplay=1&rel=0&modestbranding=1" $reelPlayer.id -}}
   {{- else if eq $reelType "mp4" -}}

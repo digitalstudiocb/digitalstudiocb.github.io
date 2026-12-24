@@ -149,7 +149,7 @@
           {{- else if and (eq $epType "vimeo") $ep.id -}}
             {{- $h := "" -}}
             {{- with $ep.hash }}{{ $h = printf "h=%s&" . }}{{ end -}}
-            {{- $epEmbed = printf "https://player.vimeo.com/video/%s?%sautoplay=1&dnt=1&title=0&byline=0&portrait=0&color=d4a35a" $ep.id $h -}}
+            {{- $epEmbed = printf "https://player.vimeo.com/video/%s?%sautoplay=1&dnt=1&title=0&byline=0&portrait=0&color=d8d5ce" $ep.id $h -}}
             {{- $epWatch = cond (ne ($ep.hash | default "") "") (printf "https://vimeo.com/%s/%s" $ep.id $ep.hash) (printf "https://vimeo.com/%s" $ep.id) -}}
             {{- $epLinkLabel = "Voir sur Vimeo" -}}
           {{- else if and (eq $epType "mp4") $ep.src -}}
