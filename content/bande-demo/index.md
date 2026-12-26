@@ -2,6 +2,11 @@
 title: "Bande démo"
 url: "/bande-demo/"
 type: "reel"
+draft: true
+build:
+  list: never
+  render: never
+featured: false
 cover: "images/05-carton-ouverture-bande-demo-dscb.jpg"
 subtitle: "Sélection représentative de direction photo, d'éclairage clair-obscur, de réalisation de fiction et d'essais visuels par Christian Bacon (Digital Studio Christian Bacon)."
 role: "Directeur photo · Éclairagiste · Cinéaste"
