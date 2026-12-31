@@ -75,10 +75,12 @@ enableRobotsTXT = true
   phoneHref = "+15813055664"
   copyrightName = "Digital Studio Christian Bacon"
 
-  # Configuration de la bande démo (Accueil)
+  # Configuration du bandeau d'accueil (et bande démo optionnelle)
+  # Passez enabled = true lorsque votre bande démo est prête.
   # Valeurs acceptées pour reel.player.type : "mp4", "vimeo", "youtube", "external"
   [params.reel]
-    eyebrow = "Bande démo 2026"
+    enabled = false
+    eyebrow = "Cinéma & Photographie"
     headline = "Des récits façonnés d'ombre, de grain et de tension silencieuse."
     subheadline = "Courts métrages narratifs et photographie de studio clair-obscur : hautes lumières maîtrisées, noirs profonds et présence humaine."
     ctaLabel = "Voir la bande démo"
