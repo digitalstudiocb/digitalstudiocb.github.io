@@ -264,7 +264,7 @@
   {{- end -}}
 
   {{- /* Navigation film précédent / suivant */ -}}
-  {{- $films := (where site.RegularPages "Section" "films").ByWeight -}}
+  {{- $films := (where site.RegularPages "Section" "films").ByDate.Reverse -}}
   {{- $prev := false -}}
   {{- $next := false -}}
   {{- range $i, $f := $films -}}

@@ -1,5 +1,5 @@
 {{ define "main" }}
-{{- $films := .Pages.ByWeight -}}
+{{- $films := .Pages.ByDate.Reverse -}}
 {{- $genres := slice -}}
 {{- range $films -}}
   {{- with .Params.genre -}}

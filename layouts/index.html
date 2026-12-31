@@ -67,7 +67,7 @@
 </section>
 
 {{- /* Courts métrages à l'affiche */ -}}
-{{- $allFilms := where site.RegularPages "Section" "films" -}}
+{{- $allFilms := (where site.RegularPages "Section" "films").ByDate.Reverse -}}
 {{- $featuredFilms := where $allFilms "Params.featured" true -}}
 {{- if eq (len $featuredFilms) 0 -}}
   {{- $featuredFilms = first 4 $allFilms -}}
@@ -85,7 +85,7 @@
     </div>
 
     <div class="films-grid films-grid--featured">
-      {{- range $featuredFilms.ByWeight -}}
+      {{- range $featuredFilms.ByDate.Reverse -}}
         {{- partial "film-card.html" . -}}
       {{- end -}}
     </div>
