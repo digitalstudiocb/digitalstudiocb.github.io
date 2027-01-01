@@ -2,9 +2,9 @@
 title: "Contact"
 url: "/contact/"
 type: "contact"
-subtitle: "Pour une séance studio clair-obscur, un projet de court métrage, une commande éditoriale ou un tirage d'art TIFF 16 bits."
+subtitle: "Pour un projet de court métrage, une direction photo, une séance photographique ou une collaboration visuelle."
 ---
 
-Disponible pour échanger autour de vos séances photo en studio (portrait éditorial, mode, corporate, produit, clair-obscur), de projets de courts métrages ou de collaborations visuelles.
+Vous avez un projet de film, une séance photo en tête ou besoin d'un regard attentif pour la direction photo et l'éclairage ? Je suis toujours heureux d'échanger autour d'une idée, qu'elle soit déjà bien définie ou encore en réflexion.
 
-Si vous êtes programmateur de festival ou commissaire d'exposition et souhaitez un lien de visionnage privé, merci de préciser le titre du film et le nom de l'événement dans votre message.
+Basé à Québec, j'interviens aussi bien en studio qu'en extérieur pour des courts métrages narratifs, de la direction photo, de l'éclairage de plateau, des portraits et des commandes photographiques. N'hésitez pas à me parler de votre projet, de votre calendrier et de l'atmosphère que vous recherchez.

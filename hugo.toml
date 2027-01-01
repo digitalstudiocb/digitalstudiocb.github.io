@@ -111,7 +111,7 @@ enableRobotsTXT = true
   [params.contact]
     formAction = ""
     responseTime = "Réponse habituelle sous 48 heures."
-    representation = "Indépendant. Demandes studio, éditoriales et liens de visionnage festivals bienvenus."
+    representation = "Indépendant. Projets cinéma, direction photo, séances photo et collaborations bienvenus."
 
   [params.social]
     vimeo = "https://vimeo.com/digitalstudiocb"

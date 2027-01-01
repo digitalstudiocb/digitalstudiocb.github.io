@@ -5,7 +5,7 @@
 
 <section class="page-hero">
   <div class="container">
-    <p class="eyebrow">Demandes &amp; Visionnages</p>
+    <p class="eyebrow">Échanger &amp; Collaborer</p>
     <h1 class="page-hero__title">{{ .Title }}</h1>
     {{- with .Params.subtitle -}}
       <p class="page-hero__subtitle">{{ . }}</p>
@@ -96,23 +96,23 @@
         <div class="form-field">
           <label for="contact-subject" class="form-label mono-meta">Objet de la demande</label>
           <select id="contact-subject" name="inquiry_type" class="form-input form-select">
-            <option value="Réalisation / Commande cinéma">Réalisation / Commande cinéma</option>
-            <option value="Photographie éditoriale / Commande">Photographie éditoriale / Commande</option>
-            <option value="Demande de lien de visionnage (Festival)">Demande de lien de visionnage (Festival)</option>
-            <option value="Acquisition de tirage / Exposition">Acquisition de tirage / Exposition</option>
+            <option value="Projet cinéma / Court métrage">Projet cinéma / Court métrage</option>
+            <option value="Direction photo / Éclairage de plateau">Direction photo / Éclairage de plateau</option>
+            <option value="Séance photo (studio ou extérieur)">Séance photo (studio ou extérieur)</option>
+            <option value="Collaboration créative">Collaboration créative</option>
             <option value="Demande générale">Demande générale</option>
           </select>
         </div>
 
         <div class="form-field">
           <label for="contact-message" class="form-label mono-meta">Message</label>
-          <textarea id="contact-message" name="message" rows="6" class="form-input form-textarea" placeholder="Présentez brièvement votre projet, votre calendrier ou votre demande de visionnage..." required></textarea>
+          <textarea id="contact-message" name="message" rows="6" class="form-input form-textarea" placeholder="Parlez-moi brièvement de votre projet, de vos idées et de votre calendrier..." required></textarea>
         </div>
 
         <div class="form-actions">
           <button type="submit" class="btn btn--primary">Envoyer la demande</button>
           {{- if not $formAction -}}
-            <span class="form-hint mono-meta">Ouvre votre messagerie (ou configurez Formspree dans hugo.toml)</span>
+            <span class="form-hint mono-meta">Ouvre un courriel prérempli dans votre messagerie</span>
           {{- end -}}
         </div>
 
