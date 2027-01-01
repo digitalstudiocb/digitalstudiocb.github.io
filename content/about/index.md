@@ -2,7 +2,7 @@
 title: "À propos"
 url: "/a-propos/"
 type: "about"
-subtitle: "Directeur photo, éclairagiste, cinéaste et photographe basé au Québec."
+subtitle: "Directeur photo, éclairagiste, cinéaste et photographe basé à Québec."
 portrait: "portrait.jpg"
 portrait_alt: "Portrait de Christian Bacon"
 portrait_caption: "Digital Studio Christian Bacon · 2026"
@@ -12,7 +12,7 @@ facts:
     value: "Digital Studio Christian Bacon"
   - label: "Rôles"
     value: "Directeur photo · Éclairagiste · Cinéaste · Photographe"
-  - label: "Basé au"
+  - label: "Basé à"
     value: "Québec, Canada"
   - label: "Approche"
     value: "Cinéma narratif & photographie cinématographique"
@@ -24,7 +24,7 @@ Ce qui m'anime le plus quand je suis derrière la caméra, c'est ce défi bien p
 
 ### Entre cinéma narratif et photographie cinématographique
 
-À travers **Digital Studio Christian Bacon**, au Québec, cette approche relie naturellement mes courts métrages, mes séries indépendantes et ma pratique photographique. Qu'il s'agisse d'un tournage de fiction ou d'une séance photo, en studio comme en extérieur, je construis chaque image comme un plan de film : avec une intention, un rythme et une atmosphère.
+À travers **Digital Studio Christian Bacon**, à Québec, cette approche relie naturellement mes courts métrages, mes séries indépendantes et ma pratique photographique. Qu'il s'agisse d'un tournage de fiction ou d'une séance photo, en studio comme en extérieur, je construis chaque image comme un plan de film : avec une intention, un rythme et une atmosphère.
 
 En photographie, je m'attache avant tout à l'émotion et à l'ambiance qui se dégagent du cadre. Parfois, tout passe par une présence humaine, un regard, une posture ou un instant de retenue ; d'autres fois, c'est un lieu, une architecture ou une lumière de fin de journée qui raconte l'histoire à lui seul. Dans tous les cas, l'objectif reste le même : créer une image qui respire et qui laisse une trace.
 
