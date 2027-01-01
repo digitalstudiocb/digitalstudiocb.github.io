@@ -2,9 +2,9 @@
 title: "À propos"
 url: "/a-propos/"
 type: "about"
-subtitle: "Digital Studio Christian Bacon : directeur photo, éclairagiste, cinéaste et photographe."
+subtitle: "Directeur photo, éclairagiste, cinéaste et photographe basé au Québec."
 portrait: "portrait.jpg"
-portrait_alt: "Portrait en clair-obscur au studio"
+portrait_alt: "Portrait de Christian Bacon"
 portrait_caption: "Digital Studio Christian Bacon · 2026"
 
 facts:
@@ -12,20 +12,24 @@ facts:
     value: "Digital Studio Christian Bacon"
   - label: "Rôles"
     value: "Directeur photo · Éclairagiste · Cinéaste · Photographe"
-  - label: "Signature"
-    value: "Clair-obscur cinématographique"
-
-equipment:
-  - "Sony a6700 (ILCE-6700) · Cage SmallRig"
-  - "Flashs de studio Paul C. Buff (5500K - 5600K)"
-  - "Octabox · Bol beauté · Nid d'abeille · Negative Fill"
-  - "RawTherapee Linux · Profil .dcp Sony ILCE-6700"
-  - "Profils .pp3 ClairObscur Couleur & N&B ChannelMixer"
-  - "Exports Web 16:9 (sRGB 4:4:4) & Print TIFF 16 bits"
+  - label: "Basé au"
+    value: "Québec, Canada"
+  - label: "Approche"
+    value: "Cinéma narratif & photographie cinématographique"
 ---
 
-**Digital Studio CB** réunit une pratique de réalisation de courts métrages et un travail de photographie de studio axé sur le clair-obscur cinématographique : hautes lumières maîtrisées, noirs profonds non bouchés, modelé précis et présence authentique.
+J'ai toujours aimé la photographie et le cinéma, mais ce qui m'a le plus captivé très tôt, ce sont la conception et les dessous de la création : tout ce qui se joue avant que l'on appuie sur le déclencheur ou que l'on lance la caméra. J'aime comprendre comment une scène se prépare, comment un décor prend du relief, et comment une lumière bien placée suffit parfois à transformer ce que l'on ressent face à une image.
 
-En studio comme sur le terrain, les prises de vue reposent sur un boîtier **Sony a6700** en mode manuel, des schémas d'éclairage sculptés aux **flashs Paul C. Buff** (Rembrandt, bol beauté, nid d'abeille, negative fill) et une chaîne de développement RAW entièrement maîtrisée sous Linux avec **RawTherapee**.
+Ce qui m'anime le plus quand je suis derrière la caméra, c'est ce défi bien précis : rendre une scène la plus fidèle possible à l'idée que nous nous en faisons. Entre ce que l'on imagine au départ et ce qui apparaît réellement dans le cadre, il y a tout un travail d'écoute, de recherche et d'ajustements. Chercher le bon angle, modeler l'ombre et la lumière, soigner les textures et la profondeur jusqu'à ce que la scène prenne enfin la forme exacte que l'on avait en tête, c'est là que se trouve tout mon plaisir.
 
-Digital Studio CB accompagne artistes, maisons de production, marques et particuliers pour des portraits éditoriaux, séances mode, corporate, produit, courts métrages narratifs et tirages d'art en TIFF 16 bits.
+### Entre cinéma narratif et photographie cinématographique
+
+À travers **Digital Studio Christian Bacon**, au Québec, cette approche relie naturellement mes courts métrages, mes séries indépendantes et ma pratique photographique. Qu'il s'agisse d'un tournage de fiction ou d'une séance photo, en studio comme en extérieur, je construis chaque image comme un plan de film : avec une intention, un rythme et une atmosphère.
+
+En photographie, je m'attache avant tout à l'émotion et à l'ambiance qui se dégagent du cadre. Parfois, tout passe par une présence humaine, un regard, une posture ou un instant de retenue ; d'autres fois, c'est un lieu, une architecture ou une lumière de fin de journée qui raconte l'histoire à lui seul. Dans tous les cas, l'objectif reste le même : créer une image qui respire et qui laisse une trace.
+
+### Le travail d'équipe et les collaborations
+
+Ce qui fait la richesse d'un plateau de tournage comme d'une séance photo, c'est avant tout l'énergie collective. Une scène réussie naît rarement d'une seule personne : elle se construit dans l'échange, l'écoute et la confiance entre la réalisation, les comédiens, les modèles et l'équipe technique. J'aime cet esprit d'équipe où chacun apporte son regard et son savoir-faire pour servir la même histoire, dans un climat serein où l'on se sent libre d'essayer, d'ajuster et d'aller plus loin ensemble.
+
+Je collabore avec plaisir avec des réalisateurs, des artistes, des comédiens, des productions indépendantes ou toute personne qui porte un projet visuel : courts métrages narratifs, direction photo, éclairage de plateau, portraits ou commandes photographiques. Si vous avez une idée à faire naître à l'écran ou en image, prenons le temps d'en discuter.
